@@ -41,7 +41,7 @@ h1{font-size:clamp(34px,4.6vw,60px)}
 .quote{margin-top:16px;background:rgba(255,249,239,.9);border-radius:20px;padding:14px 18px;font-family:var(--fh);font-weight:600;font-size:clamp(17px,1.8vw,21px);color:#c2453d;max-width:34em;position:relative}
 .quote::before{content:"“";position:absolute;left:-6px;top:-18px;font-size:54px;color:var(--coral);font-family:Georgia,serif}
 .kids{position:relative;animation:fadeIn .7s .45s ease-out both}
-.kids img{width:100%;border-radius:28px;-webkit-mask-image:radial-gradient(85% 85% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(85% 85% at 50% 50%,#000 62%,transparent 100%)}
+.kids img{width:100%;display:block;filter:drop-shadow(0 10px 14px rgba(37,35,79,.22));-webkit-mask-image:linear-gradient(to bottom,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 88%,transparent)}
 .wave{position:absolute;left:44%;top:28%;width:60px;height:60px;border:3px solid var(--coral);border-radius:50%;opacity:0;animation:wave 2.4s .9s ease-out 3}
 .wave.w2{animation-delay:1.5s}
 nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);padding-block:12px}
