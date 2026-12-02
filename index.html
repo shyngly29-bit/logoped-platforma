@@ -1,0 +1,308 @@
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<title>Енді мен үйретемін</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Nunito:wght@400;700&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE everyday, school: warm and clear for children and a logoped
+   IDEA a school relay: the older child passes the sound to the younger one
+   PICTURE the live practice card: big word, attempt dots, two big buttons
+   COLOUR saffron field, deep indigo ink, coral accent, green for success
+   TYPE Rubik 700 + Nunito
+   LAYOUT tabs on top; lesson: card left, pair + stages right; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#15132e);--ink:light-dark(#1d1a4f,#f3f1ff);--sun:light-dark(#ffc93c,#3a2f6b);--card:light-dark(#ffffff,#221f45);--line:light-dark(#e7e2d2,#3a3670);--coral:#ff6b4a;--ok:#1f9d6b;--mute:light-dark(#5d5a80,#b9b5e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Rubik,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--sun);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+h1{font-size:clamp(32px,5vw,48px)}
+.sub{margin:6px 0 0;max-width:60ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button,.btn{font:700 16px Nunito,sans-serif;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.btn:hover,.tabs button:hover{transform:translateY(-1px)}
+.btn:focus-visible,.tabs button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.lesson{display:grid;gap:24px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.cardx{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:clamp(18px,3vw,32px);display:flex;flex-direction:column;gap:18px}
+.stage{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:700;background:transparent;color:var(--ink);cursor:pointer;font-family:inherit;font-size:15px;min-height:40px}
+.chip[aria-pressed=true]{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 14%,transparent)}
+.word{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(40px,8vw,96px);line-height:1.05;text-align:center;padding:clamp(20px,5vw,56px) 8px;overflow-wrap:anywhere}
+.word.long{font-size:clamp(24px,3.6vw,40px);line-height:1.25}
+.word b{color:var(--coral)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts button{font:700 clamp(17px,2.2vw,22px) Rubik,sans-serif;border:0;border-radius:20px;min-height:72px;cursor:pointer;color:#fff}
+.yes{background:var(--ok)}.no{background:var(--coral)}
+.acts button:active{transform:scale(.97)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;min-height:16px}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--ok)}.dots i.x{background:var(--coral)}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--mute);font-weight:700}
+.side{display:flex;flex-direction:column;gap:16px}
+.pair{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.pair svg{width:110px;height:90px}
+label{font-weight:700;display:block;margin-bottom:4px}
+select,input{font:16px Nunito,sans-serif;width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.lvl{font-family:Rubik,sans-serif;font-size:22px}
+.note{background:color-mix(in srgb,var(--ok) 14%,transparent);border-radius:16px;padding:12px 14px;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px}
+.kpi .big{font-size:clamp(32px,4vw,44px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mute)}
+.bars{display:flex;align-items:end;gap:4px;height:36px}
+.bars span{width:12px;background:var(--ink);border-radius:3px 3px 0 0}
+.bars span.hi{background:var(--ok)}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));align-items:end;margin-top:20px}
+.small{font-size:14px;color:var(--mute)}
+.how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+.how div{border-top:4px solid var(--coral);padding-top:10px}
+.spgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr))}
+.spec{position:relative;height:220px;border-radius:16px;overflow:hidden;background:#15132e}
+.spec canvas{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+label.btn{display:inline-flex;align-items:center;margin:0}
+.kz{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr))}
+.kz .cardx{gap:8px}
+.kz .big{font-size:56px;color:var(--coral)}
+.kz p{margin:0}
+@media(max-width:760px){.lesson{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:700}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+</style>
+
+<header class="band top"><div class="wrap head">
+  <div><h1>Енді мен үйретемін</h1>
+  <p class="sub">Дыбысты меңгерген оқушы кіші досына «кіші логопед» болады. Қазақ дыбыстарына арналған әдістеме және дыбысты көзбен көру бір платформада.</p></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="t-lesson" aria-selected="true">Сабақ</button>
+    <button role="tab" id="t-see" aria-selected="false">Дыбысты көремін</button>
+    <button role="tab" id="t-kz" aria-selected="false">Қазақ дыбыстары</button>
+    <button role="tab" id="t-log" aria-selected="false">Логопед</button>
+    <button role="tab" id="t-how" aria-selected="false">Әдістеме</button>
+  </nav>
+</div></header>
+
+<main class="band"><div class="wrap">
+<section id="v-lesson" class="lesson">
+  <div class="cardx" id="lesEmpty" hidden><h2>Әзірге жұп жоқ</h2><p>«Логопед» бөлімінде тәлімгер мен кіші оқушыны қосыңыз. Немесе «Қазақ дыбыстары» бөлімінен еркін жаттығуды бастаңыз.</p><div class="row"><button class="btn fill" data-go="log">Жұп қосу</button><button class="btn" data-go="kz">Қазақ дыбыстары</button></div></div>
+  <div class="cardx" id="lesCard">
+    <div class="stage" id="stages"></div>
+    <div class="word" id="word" aria-live="polite"></div>
+    <div class="dots" id="dots"></div>
+    <div class="acts"><button class="yes" id="bYes">Дұрыс айтты</button><button class="no" id="bNo">Тағы бір рет</button></div>
+    <div class="meta"><span id="score"></span><button class="btn" id="bEnd">Сабақты аяқтау</button></div>
+  </div>
+  <aside class="side" id="lesSide">
+    <div class="cardx">
+      <div><label for="pairSel">Жұп</label><select id="pairSel"></select></div>
+      <div class="pair">
+        <svg viewBox="0 0 110 90" aria-hidden="true"><circle cx="36" cy="22" r="14" fill="var(--coral)"/><path d="M14 88 Q16 44 36 42 Q56 44 58 88Z" fill="var(--coral)"/><circle cx="82" cy="42" r="11" fill="var(--ok)"/><path d="M66 88 Q67 58 82 56 Q97 58 98 88Z" fill="var(--ok)"/><path d="M52 30 Q66 26 72 36" stroke="var(--ink)" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <div id="pairInfo"></div>
+      </div>
+      <div id="advice"></div>
+    </div>
+    <p class="small">Тәлімгер сөзді көрсетеді, кіші оқушы айтады, тәлімгер бағалайды. Бір сабақ 5–7 минут.</p>
+  </aside>
+</section>
+
+<section id="v-see" hidden>
+  <div class="spgrid">
+    <div class="cardx"><h3>Үлгі (логопед)</h3><div class="spec"><canvas id="spA"></canvas></div>
+      <div class="row"><button class="btn fill" data-mic="spA">Микрофон: 3 сек</button><label class="btn">Аудиофайл<input type="file" accept="audio/*" data-file="spA" hidden></label><button class="btn" data-play="spA" id="spAp" hidden>Тыңдау</button></div><p class="small" id="spAm">Логопед дыбысты дұрыс айтып, үлгі жазады.</p></div>
+    <div class="cardx"><h3>Бала</h3><div class="spec"><canvas id="spB"></canvas></div>
+      <div class="row"><button class="btn fill" data-mic="spB">Микрофон: 3 сек</button><label class="btn">Аудиофайл<input type="file" accept="audio/*" data-file="spB" hidden></label><button class="btn" data-play="spB" id="spBp" hidden>Тыңдау</button></div><p class="small" id="spBm">Бала сол сөзді айтып, суретін үлгімен салыстырады.</p></div>
+  </div>
+  <div class="how" style="margin-top:20px">
+    <div><h3>Қалай оқу керек</h3><p>Солдан оңға — уақыт. Төменнен жоғары — жиілік (8 кГц-ке дейін). Ашық түс — дыбыс күшті.</p></div>
+    <div><h3>Р дыбысы</h3><p>Тіл ұшы дірілдесе, суретте жиі тік сызықтар пайда болады. Сызық жоқ болса — діріл жоқ.</p></div>
+    <div><h3>С мен Ш</h3><p>С — ең жоғарыдағы бұлыңғыр жолақ. Ш — одан төменірек. Бала өз жолағы үлгімен бір биіктікте ме, соны көреді.</p></div>
+    <div><h3>Микрофон ашылмаса</h3><p>Телефонға дауыс жазып, «Аудиофайл» батырмасымен жүктеңіз. Немесе платформаны Chrome-да файл ретінде ашыңыз.</p></div>
+  </div>
+</section>
+
+<section id="v-kz" hidden>
+  <p class="sub" style="margin:0 0 16px">Орыс тілді әдістемеде жоқ қазақ дыбыстары: қалай айтылады, қандай қате жиі кездеседі, қалай қоямыз.</p>
+  <div class="kz" id="kzCards"></div>
+</section>
+
+<section id="v-log" hidden>
+  <div class="kpis" id="kpis"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Тәлімгер</th><th>Кіші оқушы</th><th>Дыбыс</th><th>Кезең</th><th>Сабақ</th><th>Соңғы</th><th>Динамика</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <form class="form" id="addForm">
+    <div><label for="fM">Тәлімгер (аты, сынып)</label><input id="fM" required placeholder="Мысалы: Дана, 4 «Ә»"></div>
+    <div><label for="fS">Кіші оқушы</label><input id="fS" required placeholder="Мысалы: Ерасыл, 1 «А»"></div>
+    <div><label for="fD">Дыбыс</label><select id="fD"></select></div>
+    <button class="btn fill" type="submit">Жұп қосу</button>
+  </form>
+  <div class="cardx" style="margin-top:20px"><h3>Деректер</h3>
+    <p class="small" style="margin:0">Деректер осы құрылғының браузерінде сақталады. Аптасына бір рет резервтік көшірме жүктеп алыңыз, басқа құрылғыға сол файлмен көшіресіз.</p>
+    <div class="row"><button class="btn fill" id="bExp" type="button">Көшірмені жүктеп алу</button><label class="btn">Көшірмені ашу<input type="file" id="fImp" accept=".json,application/json" hidden></label><button class="btn" id="bReset" type="button">Мысал жұптарды қосу</button></div>
+    <p class="small" id="dataMsg" style="margin:0"></p></div>
+</section>
+
+<section id="v-how" hidden class="how">
+  <div><h3>1. Іріктеу</h3><p>Логопед дыбысы толық түзетілген 3–4 сынып оқушысын тәлімгер етіп таңдайды.</p></div>
+  <div><h3>2. Жұп құру</h3><p>Тәлімгерге дәл сол дыбыспен қиналатын 1–2 сынып оқушысы бекітіледі.</p></div>
+  <div><h3>3. Төрт кезең</h3><p>Буын → сөз → сөйлем → жаңылтпаш. Соңғы екі сабақ 80%-дан жоғары болса, келесі кезеңге өтеді.</p></div>
+  <div><h3>4. Бақылау</h3><p>Логопед аптасына бір рет кестені қарап, қиындық бар жұппен өзі жұмыс істейді.</p></div>
+  <div><h3>Қазақ дыбыстары</h3><p>Қ, Ғ, Ң, Ү, Ұ, Ө, Һ дыбыстарының айтылуы, жиі қателері мен қою тәсілдері — ана тілінің өз әдістемесі.</p></div>
+  <div><h3>Дыбысты көремін</h3><p>Бала өз дауысының суретін үлгімен салыстырып, қатесін көзбен көреді. Тәлімгер де бағалауда осыған сүйенеді.</p></div>
+  <div><h3>5. Мадақтау</h3><p>Тәлімгер деңгейі өседі: Көмекші → Кіші логопед → Шебер. Түзетілген дыбыс берік бекітіледі.</p></div>
+</section>
+</div></main>
+
+<script>
+{
+const B={
+ 'Р':{w:['рақмет','раушан','арыстан','қарындаш','торғай','сары','дәптер','бөрік'],s:['Арман раушан әкелді.','Торғай ағашта отыр.','Қарындаш сары.'],j:'Ара, ара, ара бар, арада бал бар.'},
+ 'Ш':{w:['шар','шана','шырша','ешкі','қошақан','шелек','қамшы','тышқан'],s:['Шырша жасыл.','Тышқан ініне кірді.','Ешкі шөп жеді.'],j:'Шаш-шаш-шаш, шашым ұзын, шашым қара.'},
+ 'С':{w:['сабақ','сағат','аспан','қасық','кесе','сәбіз','тас','сиыр'],s:['Сәбіз дәмді.','Аспан ашық.','Сағат соқты.'],j:'Сұр сауысқан сабақ сұрайды.'},
+ 'Л':{w:['лақ','лимон','алма','балық','қала','бала','қол','бал'],s:['Лақ ойнап жүр.','Бала алма алды.','Қала үлкен.'],j:'Ла-ла-ла, бала, бала, бал әкел.'},
+ 'Қ':{w:['қоян','қасық','қала','қырық','ақ','бақа','тауық','қалам'],s:['Қоян қашып кетті.','Ақ бақа көлде.','Қалам қызыл.'],j:'Қоңыр қоян қырда, қызыл қарға жырда.'},
+ 'Ң':{y:['аң','оң','ың','ең','аңа','оңы'],w:['аң','таң','жаңа','теңіз','қоңырау','жеңіс','көңіл','мең'],s:['Таң атты.','Теңіз кең.','Қоңырау соғылды.'],j:'Таң-таң-таң, атты таң, жаңа таң.'},
+ 'Ғ':{w:['ағаш','сағат','тоғыз','ағай','жаға','бұғы','ауған','тауға'],s:['Ағаш биік.','Ағай сабақ береді.','Бұғы тауға шықты.'],j:'Ға-ға-ға, тауға шықтым, тауда ағаш, ағашта торғай.'},
+ 'Ү':{y:['бү','тү','сү','күн','үт','үк'],w:['үй','үкі','күн','түлкі','сүт','гүл','үзім','жүзім'],s:['Үйде гүл бар.','Күн шықты.','Түлкі түнде жүреді.'],j:'Үкі үйде, түлкі түзде.'},
+ 'Ұ':{y:['бұ','құ','тұ','ұл','ұн','ұс'],w:['ұшақ','құс','ұл','тұз','бұлт','құлын','ұн','сұлу'],s:['Құс ұшты.','Ұшақ бұлттан биік.','Ұл ұн әкелді.'],j:'Ұзын құйрық құс ұшты, қырдан асып ұшты.'},
+ 'Ө':{y:['бө','кө','тө','өт','өр','өз'],w:['өрік','көл','төрт','өзен','көз','сөз','өрмек','бөрік'],s:['Көл терең.','Өзен ағады.','Төрт өрік бар.'],j:'Көк көлде көп көбелек.'},
+ 'Һ':{y:['һа','һо','һы','аһ','оһ','аһа'],w:['гауһар','қаһарман','жиһаз','шаһар','айдаһар','мұһит'],s:['Гауһар жарқырайды.','Шаһар үлкен.','Айдаһар ертегіде өмір сүреді.'],j:'Қаһарман айдаһарды жеңді.'}
+};
+const K=[
+ ['Қ','Тіл түбі кішкене тілге тиеді, К-дан тереңірек, қатаң.','К-мен алмастыру: «қала» → «кала».','«К» айтқызып, шпательмен тіл түбін артқа жылжыту; «ық» деп жөтелге ұқсатып айту.'],
+ ['Ғ','Тіл түбі мен кішкене тіл арасынан ұяң ызың шығады.','Г-мен алмастыру: «ағаш» → «агаш».','Ауызды сумен шаю (гаргл) жаттығуы; «Қ»-ны созып, дауыс қосу.'],
+ ['Ң','Тіл түбі жұмсақ таңдайға тиеді, ауа мұрыннан шығады.','Н немесе НГ: «таң» → «тан», «танг».','Тіл ұшын төменгі тіске тіреп, ауызды ашық ұстап «ң» айту; мұрынға саусақ қойып дірілді сезу.'],
+ ['Ү','Ерін дөңгеленеді, тіл «и»-дегідей алға жылжиды.','У немесе Ю: «үй» → «уй».','«И» айтқызып, айнаға қарап ерінді дөңгелету.'],
+ ['Ұ','Тіл артқа, ерін аздап дөңгеленеді, У-дан қысқа әрі босаң.','У-мен алмастыру: «ұл» → «ул».','«Ы» айтқызып, ерінді дөңгелету; қысқа айтуды шапалақпен белгілеу.'],
+ ['Ө','Ерін «о»-дағыдай дөңгелек, тіл «е»-дегідей алға.','О немесе Ё: «көл» → «кол».','«Е» айтқызып, ерінді дөңгелету; айнамен бақылау.'],
+ ['Һ','Көмейден шығатын үнсіз жеңіл ызың, тіл қатыспайды.','Х-мен алмастыру немесе түсіп қалу: «айдаһар» → «айдахар».','«Айнаны жылыту»: алақанға жылы ауа үрлеу, тілді төмен ұстау.']
+];
+let fs=null;
+const ST=['Буын','Сөз','Сөйлем','Жаңылтпаш'];
+const SEED=[
+ {m:'Айгерім, 4 «А»',k:'Нұрасыл, 1 «Б»',d:'Р',st:1,ss:[[9,16],[11,16],[13,16],[14,16]]},
+ {m:'Әлихан, 3 «Ә»',k:'Томирис, 1 «А»',d:'Ш',st:2,ss:[[10,12],[11,12],[12,12],[13,14],[14,15]]},
+ {m:'Мадина, 4 «Б»',k:'Ерасыл, 2 «А»',d:'Қ',st:0,ss:[[5,12],[6,12]]},
+ {m:'Дархан, 4 «А»',k:'Аружан, 1 «В»',d:'Ң',st:1,ss:[[8,14],[10,14],[12,14]]}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='emu-data-v2';
+let P;
+try{P=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(P))P=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const today=()=>new Date().toLocaleDateString('kk-KZ',{day:'2-digit',month:'2-digit'});
+let cur=0,stage=P[0]?P[0].st:1,idx=0,att=[];
+
+const items=(d,st)=>{const b=B[d],l=d.toLowerCase();
+ if(st===0)return b.y||[l+'а',l+'о',l+'ы','а'+l,'ы'+l,l+'ә',l+'ұ','ә'+l];
+ if(st===1)return b.w; if(st===2)return b.s; return [b.j];};
+const mark=(t,d)=>esc(t).replace(new RegExp('['+d+d.toLowerCase()+']','g'),'<b>$&</b>');
+const pct=s=>Math.round(s[0]/s[1]*100);
+const level=n=>n>=10?'Шебер':n>=5?'Кіші логопед':'Көмекші';
+
+function drawLesson(){
+ const p=P[cur],none=!p&&!fs;
+ $('lesEmpty').hidden=!none;$('lesCard').hidden=none;$('lesSide').hidden=none;
+ if(none)return;
+ const d=fs||p.d,list=items(d,stage);
+ $('stages').innerHTML=ST.map((s,i)=>`<button class="chip" data-s="${i}" aria-pressed="${i===stage}">${s}</button>`).join('');
+ const t=list[idx%list.length];
+ $('word').className='word'+(stage>=2?' long':'');
+ $('word').innerHTML=mark(t,d);
+ $('dots').innerHTML=att.map(a=>`<i class="${a?'':'x'}"></i>`).join('');
+ const ok=att.filter(Boolean).length;
+ $('score').textContent=att.length?`Дұрыс: ${ok} / ${att.length} (${Math.round(ok/att.length*100)}%)`:'Бірінші сөзден бастаңыз';
+ $('pairSel').innerHTML=P.map((q,i)=>`<option value="${i}"${i===cur?' selected':''}>${esc(q.m)} → ${esc(q.k)}</option>`).join('');
+ const n=p?p.ss.length:0;
+ $('pairInfo').innerHTML=fs?`<div class="lvl">Еркін жаттығу</div><div>Дыбыс: <b>${esc(fs)}</b></div><div class="small">Нәтиже жұпқа жазылмайды. Жұпқа оралу үшін жұпты қайта таңдаңыз.</div>`:`<div class="lvl">${esc(level(n))}</div><div>Дыбыс: <b>${esc(p.d)}</b> · Кезең: ${ST[p.st]}</div><div class="small">Өткізілген сабақ: ${n}</div>`;
+ if(fs){$('advice').innerHTML='';return;}
+ const last=p.ss.slice(-2);
+ $('advice').innerHTML=(p.st<3&&last.length===2&&last.every(s=>pct(s)>=80))?`<div class="note">Соңғы екі сабақ 80%-дан жоғары. Келесі кезеңге өтуге болады. <button class="btn" id="bNext">«${ST[p.st+1]}» кезеңіне өту</button></div>`:'';
+ const bn=$('bNext');if(bn)bn.onclick=()=>{p.st++;stage=p.st;idx=0;att=[];save();drawLesson();};
+}
+function answer(ok){att.push(ok);idx++;drawLesson();}
+$('bYes').onclick=()=>answer(true);
+$('bNo').onclick=()=>answer(false);
+$('stages').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;stage=+b.dataset.s;idx=0;drawLesson();};
+$('pairSel').onchange=e=>{fs=null;cur=+e.target.value;stage=P[cur].st;idx=0;att=[];drawLesson();};
+$('bEnd').onclick=()=>{
+ if(!att.length){$('score').textContent='Әзірге жауап жоқ';return;}
+ if(fs){att=[];idx=0;drawLesson();$('score').textContent='Еркін жаттығу аяқталды.';return;}
+ P[cur].ss.push([att.filter(Boolean).length,att.length,today()]);att=[];idx=0;save();drawLesson();
+ $('score').textContent='Сабақ сақталды. Жарайсың, тәлімгер!';
+};
+
+function drawLog(){
+ const all=P.flatMap(p=>p.ss),avg=all.length?Math.round(all.reduce((a,s)=>a+pct(s),0)/all.length):0;
+ const done=P.filter(p=>p.st===3).length;
+ $('kpis').innerHTML=[[P.length,'жұп'],[all.length,'өткізілген сабақ'],[avg+'%','орташа дұрыс айтылым'],[done,'жаңылтпаш кезеңінде']].map(k=>`<div class="kpi"><div class="big">${k[0]}</div><div>${k[1]}</div></div>`).join('');
+ $('rows').innerHTML=P.map((p,i)=>{const l=p.ss.at(-1),v=l?pct(l):0,f=p.ss.length?pct(p.ss[0]):0;
+  return `<tr><td data-l="Тәлімгер">${esc(p.m)}</td><td data-l="Кіші оқушы">${esc(p.k)}</td><td data-l="Дыбыс"><b>${esc(p.d)}</b></td><td data-l="Кезең">${ST[p.st]}</td><td data-l="Сабақ">${p.ss.length}</td><td data-l="Соңғы" style="white-space:nowrap">${l?v+'%':'—'}${l&&p.ss.length>1?` (${v-f>=0?'+':''}${v-f})`:''}${l&&l[2]?` <span class="small">${esc(l[2])}</span>`:''}</td><td data-l="Динамика"><div class="bars">${p.ss.slice(-6).map(s=>`<span class="${pct(s)>=80?'hi':''}" style="height:${Math.max(8,pct(s))}%"></span>`).join('')||'—'}</div></td><td><button class="chip" data-del="${i}">Өшіру</button></td></tr>`}).join('')||'<tr><td colspan="8">Әзірге жұп жоқ. Төмендегі формамен бірінші жұпты қосыңыз.</td></tr>';
+}
+$('fD').innerHTML=Object.keys(B).map(d=>`<option>${d}</option>`).join('');
+$('addForm').onsubmit=e=>{e.preventDefault();P.push({m:$('fM').value.trim(),k:$('fS').value.trim(),d:$('fD').value,st:0,ss:[]});if(P.length===1){cur=0;stage=0;}save();e.target.reset();drawLog();$('dataMsg').textContent='Жұп қосылды. «Сабақ» бөліміне өтіңіз.';};
+$('bReset').onclick=()=>{P=P.concat(JSON.parse(JSON.stringify(SEED)));save();drawLog();$('dataMsg').textContent='Мысал жұптар қосылды. Қажет болмаса, «Өшіру» батырмасымен алып тастаңыз.';};
+$('rows').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;
+ if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Иә, өшіру';return;}
+ P.splice(+b.dataset.del,1);if(cur>=P.length)cur=0;stage=P[cur]?P[cur].st:1;att=[];save();drawLog();};
+let DL=null;if(window.claude&&window.claude.use)window.claude.use('downloads').then(x=>{DL=x}).catch(()=>{});
+$('bExp').onclick=async()=>{const name='logoped-derekter-'+new Date().toISOString().slice(0,10)+'.json',txt=JSON.stringify(P,null,1);
+ if(DL){try{await DL.save({filename:name,data:txt});$('dataMsg').textContent='Көшірме сақталды.';}catch(x){$('dataMsg').textContent='Көшірме сақталмады.';}return;}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();$('dataMsg').textContent='Көшірме жүктелді.';};
+$('fImp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());if(!Array.isArray(d)||!d.every(p=>p&&typeof p.m==='string'&&B[p.d]&&Array.isArray(p.ss)))throw 0;
+  P=d;cur=0;stage=P[0]?P[0].st:1;att=[];save();drawLog();$('dataMsg').textContent='Көшірме ашылды: '+P.length+' жұп.';}
+ catch(x){$('dataMsg').textContent='Бұл файл платформаның көшірмесі емес.';}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)show(b.dataset.go);});
+
+$('kzCards').innerHTML=K.map(k=>`<div class="cardx"><div class="big">${k[0]}</div><p><b>Айтылуы:</b> ${k[1]}</p><p><b>Жиі қате:</b> ${k[2]}</p><p><b>Қою тәсілі:</b> ${k[3]}</p><button class="btn" data-p="${k[0]}">Жаттығуды бастау</button></div>`).join('');
+$('kzCards').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;fs=b.dataset.p;stage=1;idx=0;att=[];show('lesson');};
+
+let AC;
+const ac=()=>{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.resume)AC.resume();return AC;};
+const msg=(id,t)=>{$(id+'m').textContent=t;};
+const col=v=>v<.12?'#15132e':`hsl(${Math.round(250-v*215)},90%,${Math.round(18+v*62)}%)`;
+function run(id,node,dur,done){
+ const c=ac(),an=c.createAnalyser();an.fftSize=1024;an.smoothingTimeConstant=.15;node.connect(an);
+ const cv=$(id),x=cv.getContext('2d'),r=window.devicePixelRatio||1;
+ const W=cv.width=Math.round(cv.clientWidth*r),H=cv.height=Math.round(cv.clientHeight*r);
+ x.fillStyle='#15132e';x.fillRect(0,0,W,H);
+ const bins=Math.min(an.frequencyBinCount,Math.floor(8000/(c.sampleRate/an.fftSize))),d=new Uint8Array(an.frequencyBinCount),bh=H/bins;
+ const t0=performance.now();let last=0;
+ const f=()=>{an.getByteFrequencyData(d);const px=Math.min(W,Math.round((performance.now()-t0)/dur*W)),w=Math.max(1,px-last);
+  for(let i=0;i<bins;i++){x.fillStyle=col(d[i]/255);x.fillRect(last,H-(i+1)*bh,w,Math.ceil(bh));}
+  last=px;if(px<W)requestAnimationFrame(f);else done();};
+ requestAnimationFrame(f);
+}
+async function mic(id){
+ try{const c=ac(),s=await navigator.mediaDevices.getUserMedia({audio:true});msg(id,'Айтыңыз... (3 секунд)');
+  let mr=null;try{const ch=[];mr=new MediaRecorder(s);mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>setRec(id,new Blob(ch,{type:mr.mimeType}));mr.start();}catch(x){mr=null;}
+  run(id,c.createMediaStreamSource(s),3000,()=>{if(mr&&mr.state!=='inactive')mr.stop();s.getTracks().forEach(t=>t.stop());msg(id,'Дайын. Екі суретті салыстырыңыз, «Тыңдау» арқылы өз дауысыңызды естіңіз.');});}
+ catch(e){msg(id,'Микрофон бұл терезеде ашылмады. Телефонға жазып, аудиофайл жүктеңіз немесе платформаны Chrome-да ашыңыз.');}
+}
+async function file(id,f){
+ try{setRec(id,f);const c=ac(),buf=await c.decodeAudioData(await f.arrayBuffer()),s=c.createBufferSource();s.buffer=buf;s.connect(c.destination);s.start();msg(id,'Ойнатылуда...');
+  run(id,s,Math.min(buf.duration*1000,8000),()=>{try{s.stop()}catch(e){}msg(id,'Дайын. Екі суретті салыстырыңыз.');});}
+ catch(e){msg(id,'Файлды ашу мүмкін болмады. mp3, wav немесе m4a жүктеңіз.');}
+}
+const rec={};
+function setRec(id,blob){if(rec[id])URL.revokeObjectURL(rec[id]);rec[id]=URL.createObjectURL(blob);$(id+'p').hidden=false;}
+$('v-see').addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(b)mic(b.dataset.mic);
+ const p=e.target.closest('[data-play]');if(p&&rec[p.dataset.play])new Audio(rec[p.dataset.play]).play().catch(()=>{});});
+$('v-see').addEventListener('change',e=>{const i=e.target.closest('[data-file]');if(i&&i.files[0]){file(i.dataset.file,i.files[0]);i.value='';}});
+
+const views={lesson:drawLesson,see:()=>{},kz:()=>{},log:drawLog,how:()=>{}};
+function show(v){Object.keys(views).forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});views[v]();}
+Object.keys(views).forEach(k=>$('t-'+k).onclick=()=>show(k));
+show('lesson');
+}
+</script>
+
+</body></html>
