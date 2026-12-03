@@ -118,6 +118,20 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 .how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr))}
 .how>div{background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--sh);border-top:5px solid var(--coral)}
 .how p{margin-top:6px}
+.sub2{font-family:var(--fh);font-style:italic;font-weight:600;font-size:clamp(18px,2vw,24px);color:#b8423a;margin-top:6px}
+.sh{margin:28px 0 14px}.sh:first-child{margin-top:0}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font:700 18px var(--fh)}
+.prob{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr))}
+.prob .cardx{gap:10px}
+.bigv{font:700 clamp(40px,5vw,56px)/1.05 var(--fh);color:var(--coral)}
+.letters{display:flex;flex-wrap:wrap;gap:8px}
+.letters i{font:700 24px var(--fh);font-style:normal;color:var(--coral);background:var(--lav);width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.pil{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr))}
+.pil>div{background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+.pil small{margin-top:auto;font-style:italic;color:var(--mute);font-size:14px}
+.pil .kzp{background:var(--sun)}.pil .kzp .num{background:var(--ind)}.pil .kzp small{color:var(--ind)}
+.motto{margin-top:28px;background:var(--ind);border-radius:28px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;gap:4px}
+.motto b{font:700 clamp(26px,3.4vw,42px)/1.15 var(--fh);color:#fff}.motto b+b{color:var(--sun)}
 .kz{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr))}
 .kz .cardx{gap:10px}
 .kz .top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
@@ -160,6 +174,7 @@ footer .oyu{color:var(--sun);opacity:.25}
     <div class="htxt">
       <span class="kicker">Педагогикалық идеялар фестивалі — 2026</span>
       <h1>Енді мен үйретемін</h1>
+      <div class="sub2">Әлемдік тәжірибе — қазақ дыбысына</div>
       <div class="name">Мажитова Ақгүл Қуантайқызы</div>
       <div class="facts">
         <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>№81 мектеп</span>
@@ -248,7 +263,23 @@ footer .oyu{color:var(--sun);opacity:.25}
     <p class="small" id="dataMsg"></p></div>
 </section>
 
-<section id="v-how" hidden class="how">
+<section id="v-how" hidden>
+ <h2 class="sh">Неге дыбыс бекімейді?</h2>
+ <div class="prob">
+  <div class="cardx rv"><span class="num">1</span><div class="bigv">40 мин</div><p>Аптасына 168 сағаттың ішінде ғана бала логопедпен жұмыс істейді. Қалған уақытта дыбыс бекімейді.</p></div>
+  <div class="cardx rv"><span class="num">2</span><div class="letters"><i>Қ</i><i>Ғ</i><i>Ң</i><i>Ү</i><i>Ұ</i><i>Ө</i><i>Һ</i></div><p>Логопедиялық құралдардың көбі орыс тіліне арналған. Қазақ дыбыстарын қоюға дайын әдістеме жоқтың қасы.</p></div>
+  <div class="cardx rv"><span class="num">3</span><div class="bigv">«лақмет»</div><p>Бала өз қатесін естімейді, дұрыс айттым деп ойлайды.</p></div>
+ </div>
+ <h2 class="sh">Бес тірек: әлемнен — қазақ тіліне</h2>
+ <div class="pil">
+  <div class="rv"><span class="num">1</span><h3>Германия</h3><p>Үйрету арқылы үйрену. Тәлімгер басқаны үйрете отырып, өз дыбысын бекітеді.</p><small>Lernen durch Lehren</small></div>
+  <div class="rv"><span class="num">2</span><h3>АҚШ</h3><p>Күнделікті жұппен оқыту және нәтижені тіркеу: 5–7 минут, 80% ережесі.</p><small>Classwide Peer Tutoring</small></div>
+  <div class="rv"><span class="num">3</span><h3>АҚШ · Шотландия</h3><p>Дыбысты көзбен көру: бала өз дауысының суретін үлгімен салыстырады.</p><small>staRt · ультрадыбыс</small></div>
+  <div class="rv"><span class="num">4</span><h3>Жапония</h3><p>Үлкеннің кішіге қамқорлығы. Бізде бұл — «аға-іні», «апа-сіңлі» дәстүрі.</p><small>Татэвари-хан</small></div>
+  <div class="rv kzp"><span class="num">5</span><h3>Қазақстан</h3><p>Қ, Ғ, Ң, Ү, Ұ, Ө, Һ дыбыстарының айтылуы, жиі қателері мен қою тәсілдері.</p><small>Ана тілінің өз әдістемесі</small></div>
+ </div>
+ <h2 class="sh">Қалай жұмыс істейді</h2>
+ <div class="how">
   <div class="rv"><h3>1. Іріктеу</h3><p>Логопед дыбысы толық түзетілген 3–4 сынып оқушысын тәлімгер етіп таңдайды.</p></div>
   <div class="rv"><h3>2. Жұп құру</h3><p>Тәлімгерге дәл сол дыбыспен қиналатын 1–2 сынып оқушысы бекітіледі.</p></div>
   <div class="rv"><h3>3. Төрт кезең</h3><p>Буын → сөз → сөйлем → жаңылтпаш. Соңғы екі сабақ 80%-дан жоғары болса, келесі кезеңге өтеді.</p></div>
@@ -256,11 +287,13 @@ footer .oyu{color:var(--sun);opacity:.25}
   <div class="rv"><h3>Қазақ дыбыстары</h3><p>Қ, Ғ, Ң, Ү, Ұ, Ө, Һ дыбыстарының айтылуы, жиі қателері мен қою тәсілдері — ана тілінің өз әдістемесі.</p></div>
   <div class="rv"><h3>Дыбысты көремін</h3><p>Бала өз дауысының суретін үлгімен салыстырып, қатесін көзбен көреді. Тәлімгер де бағалауда осыған сүйенеді.</p></div>
   <div class="rv"><h3>5. Мадақтау</h3><p>Тәлімгер деңгейі өседі: Көмекші → Кіші логопед → Шебер. Түзетілген дыбыс берік бекітіледі.</p></div>
+ </div>
+ <div class="motto rv"><b>Біз әлемнен үйрендік.</b><b>Енді өзіміз үйретеміз.</b></div>
 </section>
 </div></main>
 
 <footer class="pad"><img class="oyu l" src="assets/ornaments/oyu.svg" alt=""><img class="oyu r" src="assets/ornaments/oyu.svg" alt="">
- <div class="wrap"><div><b>Мажитова Ақгүл Қуантайқызы</b><div>№81 мектеп · Логопед</div></div><div><b>Педагогикалық идеялар фестивалі — 2026</b><div>«Енді мен үйретемін»</div></div></div>
+ <div class="wrap"><div><b>Мажитова Ақгүл Қуантайқызы</b><div>№81 мектеп · Логопед</div></div><div><b>Педагогикалық идеялар фестивалі — 2026</b><div>«Енді мен үйретемін» · Біз әлемнен үйрендік. Енді өзіміз үйретеміз.</div></div></div>
 </footer>
 
 <script>
