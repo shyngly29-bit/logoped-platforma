@@ -126,6 +126,7 @@ function init() {
   const secs = [...document.querySelectorAll("#i3 .i3s")], caps = secs.map(s => s.querySelector(".i3c"));
   secs.forEach(s => s.style.height = s.dataset.h + "vh");
   const app = $("appwrap"), bar = document.querySelector(".i3bar"), pct = $("i3pct");
+  const FT = +(new URLSearchParams(location.search).get("t") ?? -1);   // ?t=3.6 — fixed scene time (slide screenshots)
   let T = 0, LP = 0, cur = 0, raf = 0, last = 0, rowT = 0, visible = true, lastPct = -1;
   const cp = V(0, 0, 0), cl = V(0, 0, 0);
 
@@ -137,7 +138,7 @@ function init() {
   function onScroll() {
     const vh = innerHeight; cur = 0; LP = 0;
     secs.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= 1) { cur = i; LP = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))); } });
-    T = cur + LP;
+    if (FT >= 0) { cur = Math.floor(FT); LP = FT - cur; } T = cur + LP;
     caps.forEach((c, i) => { let o = 0; if (i === cur) o = i === 0 ? 1 : Math.min(LP / .1, (1 - LP) / .14, 1); c.style.opacity = Math.max(0, o).toFixed(3); });
     const hp = cur === 0 ? LP : 1, hs = caps[0].style;   // hero: photo and text drift away gradually
     hs.setProperty("--hp", sm(hp).toFixed(4)); hs.setProperty("--hpo", sm((hp - .08) / .85).toFixed(4)); hs.setProperty("--hto", sm((hp - .15) / .7).toFixed(4));
@@ -145,7 +146,7 @@ function init() {
     const at = $("i3").getBoundingClientRect().bottom, k = Math.min(1, Math.max(0, 1 - at / vh));
     if (k < 1) { const e = 1 - sm(k); app.style.transform = `perspective(1400px) translateY(${(e * 6).toFixed(2)}vh) rotateX(${(e * 32).toFixed(2)}deg) scale(${(.78 + .22 * sm(k)).toFixed(4)})`; app.style.opacity = (.55 + .45 * sm(k * 2.2)).toFixed(3); }
     else { app.style.transform = "none"; app.style.opacity = 1; }
-    const show = at > 0; if (show !== visible) { visible = show; cv.style.visibility = show ? "visible" : "hidden"; if (show && !raf) raf = requestAnimationFrame(frame); }
+    const show = at > 0 || FT >= 0; if (show !== visible) { visible = show; cv.style.visibility = show ? "visible" : "hidden"; if (show && !raf) raf = requestAnimationFrame(frame); }
     bar.classList.toggle("off", at < vh * .5);
   }
   function frame(ms) {
@@ -175,4 +176,6 @@ function init() {
   $("i3go").onclick = () => toApp(true);
   $("i3skip").onclick = e => { e.preventDefault(); toApp(true); };
   if (location.hash && location.hash.length > 1) requestAnimationFrame(() => { app.scrollIntoView(); onScroll(); });
+  const AT = new URLSearchParams(location.search).get("at");   // ?at=3,0.5 — jump to section 3 at 50% (for slide screenshots)
+  if (AT) { const [ai, al] = AT.split(",").map(Number), sx = secs[ai]; if (sx) { scrollTo(0, sx.offsetTop + (sx.offsetHeight - innerHeight) * (al || 0)); onScroll(); } }
 }

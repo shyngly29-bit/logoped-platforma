@@ -41,3 +41,4 @@ html.has3d{overflow-x:hidden}
 .i3hero .i3t{opacity:calc(1 - var(--hto));transform:translateY(calc(var(--hp) * -6vh))}
 .i3hero .i3hint{opacity:calc(1 - var(--hp) * 4)}
 @media (max-width:760px){.i3hero .i3cut{transform:translateX(50%) translateY(calc(var(--hp) * 7vh)) scale(calc(1 - var(--hp) * .14))}}
+html.clean .i3bar,html.clean .i3t,html.clean .i3hint,html.clean .i3cut{display:none!important}
