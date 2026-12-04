@@ -152,6 +152,7 @@ footer{background:var(--ind);color:#fff;border-radius:40px 40px 0 0;position:rel
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center;position:relative}
 footer b{font-family:var(--fh);font-size:19px}
 footer .oyu{color:var(--sun);opacity:.25}
+body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!important}
 .rv{transition:transform .5s ease-out,opacity .5s ease-out}
 .rv.pre{opacity:.35;transform:translateY(14px)}
 @keyframes bgIn{from{opacity:.6}to{opacity:1}}
@@ -496,8 +497,13 @@ const reveal=()=>{if(!io)return;document.querySelectorAll('section:not([hidden])
 
 const views={lesson:drawLesson,see:()=>{},kz:()=>{},log:drawLog,how:()=>{}};
 function show(v){Object.keys(views).forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});views[v]();reveal();}
-Object.keys(views).forEach(k=>$('t-'+k).onclick=()=>show(k));
-show('lesson');
+Object.keys(views).forEach(k=>$('t-'+k).onclick=()=>{show(k);try{history.replaceState(null,'','#'+k)}catch(e){}});
+const Q=new URLSearchParams(location.search);
+if(Q.has('demo')&&!P.length){P=JSON.parse(JSON.stringify(SEED));stage=P[0].st;}
+if(Q.has('shot')){document.body.classList.add('shot');io=null;}
+const h0=location.hash.slice(1);
+show(views[h0]?h0:'lesson');
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views[h])show(h);});
 }
 </script>
 
