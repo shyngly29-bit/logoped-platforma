@@ -138,7 +138,9 @@ function init() {
     const vh = innerHeight; cur = 0; LP = 0;
     secs.forEach((s, i) => { const r = s.getBoundingClientRect(); if (r.top <= 1) { cur = i; LP = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh))); } });
     T = cur + LP;
-    caps.forEach((c, i) => { let o = 0; if (i === cur) o = Math.min(i === 0 ? 1 : LP / .1, (1 - LP) / .14, 1); c.style.opacity = Math.max(0, o).toFixed(3); });
+    caps.forEach((c, i) => { let o = 0; if (i === cur) o = i === 0 ? 1 : Math.min(LP / .1, (1 - LP) / .14, 1); c.style.opacity = Math.max(0, o).toFixed(3); });
+    const hp = cur === 0 ? LP : 1, hs = caps[0].style;   // hero: photo and text drift away gradually
+    hs.setProperty("--hp", sm(hp).toFixed(4)); hs.setProperty("--hpo", sm((hp - .08) / .85).toFixed(4)); hs.setProperty("--hto", sm((hp - .15) / .7).toFixed(4));
     // app card rises out of the scene
     const at = $("i3").getBoundingClientRect().bottom, k = Math.min(1, Math.max(0, 1 - at / vh));
     if (k < 1) { const e = 1 - sm(k); app.style.transform = `perspective(1400px) translateY(${(e * 6).toFixed(2)}vh) rotateX(${(e * 32).toFixed(2)}deg) scale(${(.78 + .22 * sm(k)).toFixed(4)})`; app.style.opacity = (.55 + .45 * sm(k * 2.2)).toFixed(3); }

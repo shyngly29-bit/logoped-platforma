@@ -36,3 +36,8 @@ html.has3d footer{position:relative;z-index:2}
  .i3brand{font-size:14px}
 }
 html.has3d{overflow-x:hidden}
+.i3hero{--hp:0;--hpo:0;--hto:0}
+.i3hero .i3cut{opacity:calc(1 - var(--hpo));transform:translateY(calc(var(--hp) * 7vh)) scale(calc(1 - var(--hp) * .14));transform-origin:50% 100%;filter:drop-shadow(0 0 60px rgba(246,196,83,.25)) blur(calc(var(--hpo) * 5px));will-change:transform,opacity}
+.i3hero .i3t{opacity:calc(1 - var(--hto));transform:translateY(calc(var(--hp) * -6vh))}
+.i3hero .i3hint{opacity:calc(1 - var(--hp) * 4)}
+@media (max-width:760px){.i3hero .i3cut{transform:translateX(50%) translateY(calc(var(--hp) * 7vh)) scale(calc(1 - var(--hp) * .14))}}
