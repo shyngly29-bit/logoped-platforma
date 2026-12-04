@@ -1,2 +1,2 @@
-{"name":"Енді мен үйретемін","short_name":"Дыбыс","start_url":"./#see","scope":"./","display":"standalone","background_color":"#FFF9EF","theme_color":"#25234F","lang":"kk",
+{"name":"Енді мен үйретемін","short_name":"Дыбыс","start_url":"./#see","theme_color":"#0e0d26","scope":"./","display":"standalone","background_color":"#FFF9EF","lang":"kk",
 "icons":[{"src":"assets/icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"assets/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

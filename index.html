@@ -1,4 +1,49 @@
-<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Енді мен үйретемін</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#25234F"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="icon" href="assets/icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Енді мен үйретемін — Дыбысты көремін</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0d26"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="icon" href="assets/icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
+<script>(function(){var d=document.documentElement;if(!/[?&](static|shot)(=|&|$)/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("has3d");setTimeout(function(){if(!window.__i3ok)d.classList.remove("has3d")},6000)}})();</script>
+<link rel="stylesheet" href="intro.css?v=1796385764">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head><body>
+<div id="i3" aria-label="Кіріспе">
+ <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="i3bar"><span class="i3brand">Енді мен үйретемін</span><a href="#appwrap" class="i3skip" id="i3skip">Қолданбаға өту →</a></div>
+
+ <section class="i3s" data-h="170"><div class="i3c i3hero">
+  <div class="i3t">
+   <span class="n">Педагогикалық идеялар фестивалі — 2026</span>
+   <h1>Дыбысты <em>көремін</em></h1>
+   <p class="i3lead">Бала өз дауысын көзбен көріп, «Р» дыбысын өзі түзетеді.</p>
+   <div class="i3who"><b>Мажитова Ақгүл Қуантайқызы</b><span>Логопед · №81 мектеп</span></div>
+  </div>
+  <img class="i3cut" src="assets/portraits/logoped.webp" alt="Логопед Мажитова Ақгүл Қуантайқызы">
+  <div class="i3hint">Төмен айналдырыңыз<i></i></div>
+ </div></section>
+
+ <section class="i3s" data-h="160"><div class="i3c"><div class="i3t">
+  <span class="n">01 · Мәселе</span>
+  <h2>Бала өз қатесін <em>естімейді</em></h2>
+  <p>«Р» орнына «л» айтады да, дұрыс айттым деп ойлайды. Логопедпен кездесу аптасына небәрі 40 минут.</p>
+ </div></div></section>
+
+ <section class="i3s" data-h="170"><div class="i3c"><div class="i3t">
+  <span class="n">02 · Шешім</span>
+  <h2>Енді дыбысты <em>көреді</em></h2>
+  <p>Микрофон дауысты суретке айналдырады. «Р» дыбысында тілдің дірілі қатар тұрған биік толқындар болып көрінеді.</p>
+ </div></div></section>
+
+ <section class="i3s" data-h="190"><div class="i3c"><div class="i3t">
+  <span class="n">03 · Ойын</span>
+  <h2>Дұрыс айтқан сайын <em>әріп толады</em></h2>
+  <p>Дыбыс үлгіге жақындаған сайын әріп қызылдан сарыға, сарыдан жасылға дейін толады.</p>
+  <div class="i3pct"><b id="i3pct">0%</b><span>толды</span></div>
+ </div></div></section>
+
+ <section class="i3s" data-h="150"><div class="i3c i3end"><div class="i3t">
+  <span class="n">04 · Қолданба</span>
+  <h2>Енді өзің <em>байқап көр</em></h2>
+  <p>Микрофонды қос та, дыбысты созып айт.</p>
+  <button class="i3btn" type="button" id="i3go">Қолданбаны ашу ↓</button>
+ </div></div></section>
+</div>
 <title>Енді мен үйретемін</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -196,6 +241,14 @@ footer .oyu{color:var(--sun);opacity:.25}
 .vis{order:-1;width:min(80vw,44vh);height:auto;justify-self:center}.caps{min-height:250px}.sdots{top:-40px;bottom:auto}}
 body.shot .story{display:none}
 @media (prefers-reduced-motion:reduce){.story{height:auto}.sstage{position:relative;height:auto;padding-block:40px}.cap{position:relative;opacity:1;transform:none;margin-bottom:28px}.sdots,.shint{display:none}}
+.tabs{display:none!important}
+.apphead{text-align:center;margin:8px auto 22px;max-width:640px}.apphead .kick{font:700 13px var(--fh);letter-spacing:.14em;text-transform:uppercase;color:var(--coral)}
+.apphead h2{font-size:clamp(34px,5vw,60px);margin-top:6px}.apphead p{margin:10px 0 0;color:var(--mute);font-size:18px}
+.fhow{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:22px;align-items:start;margin:4px 0 26px}
+.fhow .howart svg{width:100%;height:auto;display:block;background:var(--lav);border-radius:20px}
+.fhow h3{font-size:24px;margin:0 0 10px}.fhow ul{margin:0 0 12px;padding-left:20px;line-height:1.55}.fhow p{margin:6px 0}
+.wchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wchips span{background:#fdf1dc;border-radius:999px;padding:7px 14px;font:700 17px var(--fh)}
+@media (max-width:640px){.fhow{grid-template-columns:1fr}.fhow .howart{max-width:240px;margin:0 auto}}
 body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!important}
 .rv{transition:transform .5s ease-out,opacity .5s ease-out}
 .rv.pre{opacity:.35;transform:translateY(14px)}
@@ -255,6 +308,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
  <div class="shint">Төмен айналдырыңыз<i></i></div>
 </section>
 
+<div id="appwrap">
 <nav class="tabs pad" aria-label="Бөлімдер"><div class="wrap tl" role="tablist">
   <button role="tab" id="t-see" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 5v14"/></svg>Дыбысты көремін</button>
   <button role="tab" id="t-lesson" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>Сабақ</button>
@@ -298,6 +352,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
 </section>
 
 <section id="v-see" hidden>
+  <div class="apphead"><span class="kick">Қолданба</span><h2>Дыбысты көремін</h2><p>Дыбысты айт → суретін көр → әріпті толтыр.</p></div>
   <div class="fillbox">
     <div class="cardx fillL">
       <div class="ttl"><h2>Әріпті толтыр</h2><span class="pill">Жұлдыз: <b id="stars">0</b></span></div>
@@ -314,6 +369,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
     </div>
     <div class="inst live"><h3><span class="tag">Тірі</span>Дыбыстың суреті</h3><div class="spec tall"><canvas id="spL"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div><p class="small">Сөйлеген кезде сурет оңнан солға жылжиды. Р дыбысында тік сызықтар — тілдің дірілі.</p></div>
   </div>
+  <div class="cardx fhow" id="fHow"></div>
   <h2 class="sh">Үлгі мен баланы салыстыру</h2>
   <div class="spgrid">
     <div class="inst rv"><h3><span class="tag">Үлгі</span>Логопед</h3><div class="spec"><canvas id="spA"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div>
@@ -377,6 +433,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
  <div class="motto rv"><b>Біз әлемнен үйрендік.</b><b>Енді өзіміз үйретеміз.</b></div>
 </section>
 </div></main>
+</div>
 
 <footer class="pad"><img class="oyu l" src="assets/ornaments/oyu.svg" alt=""><img class="oyu r" src="assets/ornaments/oyu.svg" alt="">
  <div class="wrap"><div><b>Мажитова Ақгүл Қуантайқызы</b><div>№81 мектеп · Логопед</div></div><div><b>Педагогикалық идеялар фестивалі — 2026</b><div>«Енді мен үйретемін» · Біз әлемнен үйрендік. Енді өзіміз үйретеміз.</div></div></div>
@@ -654,8 +711,10 @@ $('fRef').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  try{stopLive();const c=ac(),buf=await c.decodeAudioData(await f.arrayBuffer()),s=c.createBufferSource();s.buffer=buf;
   live=makeChain(s);live.src=s;live.rec=[];live.recEnd=performance.now()+Math.min(buf.duration,4)*1000;s.start();startLive();$('fMsg').textContent='Үлгі файлы өңделуде...';}
  catch(x){$('fMsg').textContent='Файлды ашу мүмкін болмады. mp3, wav немесе m4a жүктеңіз.';}};
-$('fSnd').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fsd=b.dataset.fs;fLv=0;simV=trillV=0;drawFill();setLevel(0);};
-drawFill();setLevel(0);
+function drawHow(){const a=A[fsd],k=K.find(x=>x[0]===fsd),b=B[fsd]||{w:[]};
+ $('fHow').innerHTML=`<div class="howart">${art(fsd)}</div><div><h3>«${esc(fsd)}» қалай айтылады</h3><ul>${(a&&a.ch?a.ch:[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${k?`<p><b>Жиі қате:</b> ${esc(k[2])}</p><p><b>Қалай қоямыз:</b> ${esc(k[3])}</p>`:''}<p class="small">Әріп толған соң мына сөздерді айтып көр:</p><div class="wchips">${b.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`;}
+$('fSnd').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fsd=b.dataset.fs;fLv=0;simV=trillV=0;drawFill();setLevel(0);drawHow();};
+drawFill();setLevel(0);drawHow();
 window.__emu={makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
 
 let io=null;
@@ -669,7 +728,7 @@ const Q=new URLSearchParams(location.search);
 if(Q.has('demo')&&!P.length){P=JSON.parse(JSON.stringify(SEED));stage=P[0].st;}
 if(Q.has('shot')){document.body.classList.add('shot');io=null;}
 const h0=location.hash.slice(1);
-show(views[h0]?h0:'see');
+show('see');
 (function(){const st=$('story');if(!st)return;const caps=[...st.querySelectorAll('.cap')],dots=[...st.querySelectorAll('.sdots i')],sg=$('sSg'),liq=$('sLiq'),wv=$('sWave');
  const N=40;for(let i=0;i<N;i++)sg.appendChild(document.createElement('span'));const bars=[...sg.children];let tk=0,t0=0;
  const cl=f=>f<.45?'#F26B63':f<.8?'#F6C453':'#3BA675';
@@ -681,9 +740,10 @@ show(views[h0]?h0:'see');
  addEventListener('scroll',()=>{if(!tk){tk=1;requestAnimationFrame(()=>{tk=0;upd();});}},{passive:true});addEventListener('resize',upd);upd();if(!calm)requestAnimationFrame(anim);
  $('sGo').onclick=()=>{show('see');try{history.replaceState(null,'','#see')}catch(e){}document.querySelector('nav.tabs').scrollIntoView({behavior:calm?'auto':'smooth'});};
 })();
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views[h])show(h);});
+
 }
 </script>
 
+<script type="module" src="intro.js?v=1796385764"></script>
 <script>try{if(/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}</script>
 </body></html>
