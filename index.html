@@ -1,4 +1,4 @@
-<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
+<!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Енді мен үйретемін</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#25234F"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="icon" href="assets/icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style></head><body>
 <title>Енді мен үйретемін</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,18 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 .how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr))}
 .how>div{background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--sh);border-top:5px solid var(--coral)}
 .how p{margin-top:6px}
+.fillbox{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-bottom:8px}
+.letterwrap{position:relative;display:grid;place-items:center;background:linear-gradient(180deg,#fff,var(--cream));border-radius:24px;padding:8px}
+#fSvg{width:min(100%,300px);height:auto;display:block}
+#fSvg.done .fl[stroke]{stroke:var(--green);stroke-width:6}
+.yay2{position:absolute;bottom:14px;background:var(--green);color:#fff;font:700 22px var(--fh);border-radius:999px;padding:8px 20px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.meters div{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:15px}
+.meters i{display:block;height:12px;border-radius:99px;background:var(--lav);overflow:hidden}
+.meters b{display:block;height:100%;width:0;background:var(--purple);border-radius:99px;transition:width .15s}
+.inst.live{justify-content:flex-start}
+.spec.tall{height:min(52vh,380px)}
+@media(max-width:860px){.fillbox{grid-template-columns:1fr}}
 .sub2{font-family:var(--fh);font-style:italic;font-weight:600;font-size:clamp(18px,2vw,24px);color:#b8423a;margin-top:6px}
 .sh{margin:28px 0 14px}.sh:first-child{margin-top:0}
 .num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--coral);color:#fff;font:700 18px var(--fh)}
@@ -230,6 +242,23 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
 </section>
 
 <section id="v-see" hidden>
+  <div class="fillbox">
+    <div class="cardx fillL">
+      <div class="ttl"><h2>Әріпті толтыр</h2><span class="pill">Жұлдыз: <b id="stars">0</b></span></div>
+      <div class="stage" id="fSnd"></div>
+      <div class="letterwrap"><svg viewBox="0 0 200 220" id="fSvg" aria-label="Әріп толу деңгейі">
+        <defs><clipPath id="lc"><text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" class="fl"></text></clipPath></defs>
+        <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="#EAE6F7" class="fl"></text>
+        <g clip-path="url(#lc)"><g id="liq"><path id="wave" d="M-200 0 Q-175 -8 -150 0 T-100 0 T-50 0 T0 0 T50 0 T100 0 T150 0 T200 0 T250 0 T300 0 T350 0 T400 0 V260 H-200Z"/></g></g>
+        <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="none" stroke="#25234F" stroke-width="3" class="fl"></text>
+      </svg><div class="yay2" id="yay2" hidden>Жарайсың!</div></div>
+      <div class="meters"><div><span>Ұқсастық</span><i><b id="mSim"></b></i></div><div id="mTrW"><span>Діріл</span><i><b id="mTr"></b></i></div></div>
+      <p class="small" id="fMsg">«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.</p>
+      <div class="row"><button class="btn fill" id="bLive">Бастау</button><button class="btn" id="bRef">Үлгіні жазу (логопед, 2 сек)</button><label class="btn">Үлгі файлы<input type="file" accept="audio/*" id="fRef" hidden></label></div>
+    </div>
+    <div class="inst live"><h3><span class="tag">Тірі</span>Дыбыстың суреті</h3><div class="spec tall"><canvas id="spL"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div><p class="small">Сөйлеген кезде сурет оңнан солға жылжиды. Р дыбысында тік сызықтар — тілдің дірілі.</p></div>
+  </div>
+  <h2 class="sh">Үлгі мен баланы салыстыру</h2>
   <div class="spgrid">
     <div class="inst rv"><h3><span class="tag">Үлгі</span>Логопед</h3><div class="spec"><canvas id="spA"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div>
       <div class="row"><button class="btn fill" data-mic="spA">Микрофон: 3 сек</button><label class="btn">Аудиофайл<input type="file" accept="audio/*" data-file="spA" hidden></label><button class="btn" data-play="spA" id="spAp" hidden>Тыңдау</button></div><p class="small" id="spAm">Логопед дыбысты дұрыс айтып, үлгі жазады.</p></div>
@@ -491,12 +520,94 @@ $('v-see').addEventListener('click',e=>{const b=e.target.closest('[data-mic]');i
  const p=e.target.closest('[data-play]');if(p&&rec[p.dataset.play])new Audio(rec[p.dataset.play]).play().catch(()=>{});});
 $('v-see').addEventListener('change',e=>{const i=e.target.closest('[data-file]');if(i&&i.files[0]){file(i.dataset.file,i.files[0]);i.value='';}});
 
+// ---- Әріпті толтыр: live letter fill ----
+const SND=Object.keys(B);let fsd='Р',stars=0,live=null,fLv=0,holdT=0,frameN=0,trillV=0,simV=0;
+let REF={};try{REF=JSON.parse(localStorage.getItem('emu-refs'))||{}}catch(e){}
+const saveRef=()=>{try{localStorage.setItem('emu-refs',JSON.stringify(REF))}catch(e){}};
+const BANDS=Array.from({length:25},(_,i)=>150*Math.pow(8000/150,i/24));
+function drawFill(){
+ document.querySelectorAll('#fSvg .fl').forEach(t=>t.textContent=fsd);
+ $('fSnd').innerHTML=SND.map(d=>`<button class="chip" data-fs="${d}" aria-pressed="${d===fsd}">${d}${REF[d]?' ✓':''}</button>`).join('');
+ $('mTrW').style.visibility=fsd==='Р'?'visible':'hidden';
+ if(!live)$('fMsg').textContent=(REF[fsd]||fsd==='Р')?'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.':'Алдымен логопед осы дыбыстың үлгісін жазады: «Үлгіні жазу» батырмасы.';
+}
+function setLevel(v){
+ const y=192-v*165,c=v>.8?'#3BA675':v>.45?'#F6C453':'#F26B63';
+ $('liq').setAttribute('transform',`translate(${-((frameN*1.5)%100)},${y.toFixed(1)})`);$('wave').setAttribute('fill',c);
+}
+function profile(an,buf,sr){
+ an.getFloatFrequencyData(buf);const bw=sr/an.fftSize,v=[];
+ for(let j=0;j<24;j++){let s=0,n=0;for(let k=Math.ceil(BANDS[j]/bw);k*bw<BANDS[j+1];k++){s+=buf[k];n++;}v.push(n?s/n:-120);}
+ const m=v.reduce((a,b)=>a+b,0)/24;return v.map(x=>x-m);
+}
+const cosSim=(a,b)=>{let d=0,x=0,y=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return d/Math.sqrt(x*y||1);};
+function rmsDb(an,tb){an.getFloatTimeDomainData(tb);let s=0;for(const v of tb)s+=v*v;return 10*Math.log10(s/tb.length+1e-12);}
+function trill(an,tb,sr){
+ an.getFloatTimeDomainData(tb);const hop=Math.round(sr*.002),win=Math.round(sr*.012),E=[];
+ for(let i=0;i+win<tb.length;i+=hop){let s=0;for(let k=i;k<i+win;k+=2)s+=tb[k]*tb[k];E.push(Math.sqrt(s/(win/2)));}
+ const Es=E.map((_,i)=>{let s=0,c=0;for(let k=Math.max(0,i-2);k<=Math.min(E.length-1,i+2);k++){s+=E[k];c++}return s/c});E.length=0;E.push(...Es);
+ const n=E.length,e=[];let mean=0;
+ for(let i=12;i<n-12;i++){let t=0;for(let k=i-12;k<=i+12;k++)t+=E[k];e.push(E[i]-t/25);mean+=E[i];}
+ mean/=e.length;let v0=0;for(const x of e)v0+=x*x;if(!v0||mean<1e-4)return 0;
+ const depth=Math.sqrt(v0/e.length)/mean;let p=0;
+ for(let l=12;l<=28;l++){let s=0;for(let i=0;i+l<e.length;i++)s+=e[i]*e[i+l];p=Math.max(p,s/v0);}
+ return Math.max(0,p)*Math.min(1,Math.max(0,(depth-.04)/.12));
+}
+function makeChain(node){
+ const c=ac(),a=c.createAnalyser(),t=c.createAnalyser();a.fftSize=2048;a.smoothingTimeConstant=.5;t.fftSize=32768;node.connect(a);node.connect(t);
+ return {c,a,t,fb:new Float32Array(a.frequencyBinCount),tb:new Float32Array(2048),lb:new Float32Array(32768)};
+}
+function startLive(){
+ const cv=$('spL'),x=cv.getContext('2d'),r=window.devicePixelRatio||1;
+ cv.width=Math.round(cv.clientWidth*r);cv.height=Math.round(cv.clientHeight*r);x.fillStyle='#15132e';x.fillRect(0,0,cv.width,cv.height);
+ const loop=()=>{if(!live)return;frameN++;
+  const {c,a,t,fb,tb,lb}=live,sr=c.sampleRate,W=cv.width,H=cv.height,loud=rmsDb(a,tb)>-50;
+  x.drawImage(cv,-2*r,0);a.getByteFrequencyData(live.by||(live.by=new Uint8Array(a.frequencyBinCount)));
+  const bins=Math.floor(8000/(sr/a.fftSize)),bh=H/bins;
+  for(let i=0;i<bins;i++){x.fillStyle=col(live.by[i]/255);x.fillRect(W-2*r,H-(i+1)*bh,2*r,Math.ceil(bh));}
+  if(live.rec){if(loud)live.rec.push(profile(a,fb,sr));if(performance.now()>live.recEnd)finishRef();}
+  else{
+   let target=0;
+   if(loud){
+    const ref=REF[fsd];simV=ref?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),ref)-.35)/.55)):0;
+    if(fsd==='Р'&&frameN%3===0)trillV=trill(t,lb,sr);
+    target=fsd==='Р'?(ref?.4*simV+.6*trillV:trillV):simV;
+   }else{simV*=.9;trillV*=.9;}
+   fLv+=(target-fLv)*(target>fLv?.06:.03);
+   if(fLv>.85){holdT+=1;if(holdT===36)win();}else holdT=0;
+  }
+  setLevel(fLv);$('mSim').style.width=(simV*100)+'%';$('mTr').style.width=(trillV*100)+'%';
+  requestAnimationFrame(loop);};
+ requestAnimationFrame(loop);
+}
+function win(){stars++;$('stars').textContent=stars;$('fSvg').classList.add('done');$('yay2').hidden=false;
+ setTimeout(()=>{$('fSvg').classList.remove('done');$('yay2').hidden=true;fLv=0;},1400);}
+async function getMic(){
+ if(live)return live;
+ const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ live=makeChain(ac().createMediaStreamSource(s));live.stream=s;$('bLive').textContent='Тоқтату';startLive();return live;
+}
+function stopLive(){if(!live)return;if(live.stream)live.stream.getTracks().forEach(t=>t.stop());if(live.src)try{live.src.stop()}catch(e){}live=null;fLv=0;setLevel(0);$('bLive').textContent='Бастау';drawFill();}
+function finishRef(){const L=live.rec;live.rec=null;
+ if(L.length<10){$('fMsg').textContent='Үлгі тым қысқа немесе тым тыныш. Қайта жазыңыз.';}
+ else{REF[fsd]=Array.from({length:24},(_,j)=>+(L.reduce((s,v)=>s+v[j],0)/L.length).toFixed(2));saveRef();$('fMsg').textContent=`«${fsd}» үлгісі сақталды. Енді бала айтып көрсін.`;}
+ if(live&&live.src)stopLive();else drawFill();}
+$('bLive').onclick=async()=>{if(live){stopLive();return;}try{await getMic();$('fMsg').textContent='Тыңдап тұрмын... Дыбысты созып айтыңыз.';}catch(e){$('fMsg').textContent='Микрофон ашылмады. Браузерде микрофонға рұқсат беріңіз.';}};
+$('bRef').onclick=async()=>{try{const L=await getMic();L.rec=[];L.recEnd=performance.now()+2000;fLv=0;$('fMsg').textContent=`Логопед «${fsd}» дыбысын 2 секунд дұрыс айтады...`;}catch(e){$('fMsg').textContent='Микрофон ашылмады. «Үлгі файлы» арқылы жазбаны жүктеңіз.';}};
+$('fRef').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{stopLive();const c=ac(),buf=await c.decodeAudioData(await f.arrayBuffer()),s=c.createBufferSource();s.buffer=buf;
+  live=makeChain(s);live.src=s;live.rec=[];live.recEnd=performance.now()+Math.min(buf.duration,4)*1000;s.start();startLive();$('fMsg').textContent='Үлгі файлы өңделуде...';}
+ catch(x){$('fMsg').textContent='Файлды ашу мүмкін болмады. mp3, wav немесе m4a жүктеңіз.';}};
+$('fSnd').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fsd=b.dataset.fs;fLv=0;simV=trillV=0;drawFill();setLevel(0);};
+drawFill();setLevel(0);
+window.__emu={makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
+
 let io=null;
 if(!calm&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{threshold:.08});
 const reveal=()=>{if(!io)return;document.querySelectorAll('section:not([hidden]) .rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight*.92){el.classList.add('pre');io.observe(el);}});};
 
 const views={lesson:drawLesson,see:()=>{},kz:()=>{},log:drawLog,how:()=>{}};
-function show(v){Object.keys(views).forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});views[v]();reveal();}
+function show(v){if(v!=='see')stopLive();Object.keys(views).forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});views[v]();reveal();}
 Object.keys(views).forEach(k=>$('t-'+k).onclick=()=>{show(k);try{history.replaceState(null,'','#'+k)}catch(e){}});
 const Q=new URLSearchParams(location.search);
 if(Q.has('demo')&&!P.length){P=JSON.parse(JSON.stringify(SEED));stage=P[0].st;}
@@ -507,4 +618,5 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(views[h])sh
 }
 </script>
 
+<script>try{if(/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}</script>
 </body></html>
