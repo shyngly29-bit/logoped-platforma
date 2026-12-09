@@ -673,14 +673,15 @@ function gSense(g,now){
  if(S.pend&&now-S.pend.t>=130){const p=S.pend;S.pend=null;if(db<p.pk-12)tapOk=true,S.pc=p.cen;}
  if(g.m==='click'&&tapOk&&S.pc>1000){add=8;right=1;}
  if(g.m==='peck'&&tapOk){const gap=now-S.lastTap;S.streak=(gap>90&&gap<340)?S.streak+1:1;S.lastTap=now;if(S.streak>=3){add=4;right=1;}}
- if(g.m==='trill'&&loud){if(now-(S.trT||0)>50){S.trT=now;S.tr=trill(t,lb,sr);}if(S.tr>.4&&S.l15>.5)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>80){add=S.tr*.5*k16;right=1;}}
+ if(g.m==='trill'){if(loud&&now-(S.trT||0)>50){S.trT=now;S.tr=trill(t,lb,sr);}if(!loud)S.tr=0;if(loud&&S.tr>.4&&S.l15>.5)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>80){add=S.tr*.5*k16;right=1;}}
  if(g.m==='hiss'){if(loud&&hr>.75&&S.md<.15&&cen>5000)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>170){add=.4*k16;right=1;}}
  if(g.m==='hum'){if(loud&&lr>.7&&S.cen5<650&&gAc(tb,sr)>.6)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>230){add=.4*k16;right=1;}}
+ S.sus=Math.min(S.sus,{trill:130,hiss:220,hum:280}[g.m]||0);
  if(g.m!=='trill'&&g.m!=='hiss'&&g.m!=='hum'||!loud)S.tr*=.9;
  S.prev=db;
  if(right)S.stT=now+350;
  S.st=now<S.stT?2:(loud?1:0);
- if(add>0)S.spd=g.tap?1:S.spd+(1-S.spd)*.2;else S.spd*=g.tap?.96:.9;
+ if(add>0)S.spd=g.tap?1:S.spd+(1-S.spd)*.2;else S.spd*=g.tap?.96:.8;
  if(!gWin&&add>0){gP[g.id]=Math.min(100,gP[g.id]+add);
   if(gP[g.id]>=100){gWin=1;gStars++;$('gStars').textContent=gStars;$('gMsg').textContent='Жарайсың! Финишке жеттің! 🌟';gBurst();
    setTimeout(()=>{gP[g.id]=0;gWin=0;if(gLive)$('gMsg').textContent=g.h;},2200);}}
