@@ -1,6 +1,6 @@
 <!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Енді мен үйретемін — Дыбысты көремін</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0d26"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="icon" href="assets/icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <script>(function(){var d=document.documentElement;if(!/[?&](static|shot)(=|&|$)/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("has3d");if(/[?&]clean/.test(location.search))d.classList.add("clean");setTimeout(function(){if(!window.__i3ok)d.classList.remove("has3d")},6000)}})();</script>
-<link rel="stylesheet" href="intro.css?v=1796820025">
+<link rel="stylesheet" href="intro.css?v=1796820628">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
 <div id="i3" aria-label="Кіріспе">
@@ -168,18 +168,9 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 #fSvg{width:min(100%,300px);height:auto;display:block}
 #fSvg.done .fl[stroke]{stroke:var(--green);stroke-width:6}
 .yay2{position:absolute;bottom:14px;background:var(--green);color:#fff;font:700 22px var(--fh);border-radius:999px;padding:8px 20px}
-.road{position:relative;height:64px;margin:10px 0 12px;border-radius:16px;background:#3a3860;overflow:hidden}
-.road .lane{position:absolute;left:0;right:0;bottom:8px;height:4px;background:repeating-linear-gradient(90deg,#fff 0 22px,transparent 22px 44px);background-size:44px 4px;opacity:.7}
-.car{position:absolute;bottom:10px;left:0;width:84px;height:42px;overflow:visible}
-.car .wh{transform-box:fill-box;transform-origin:center}
-@media(max-width:860px){.car{width:68px;height:34px}}
 .agame{margin-top:20px}
-.gtrack{position:relative;height:96px;margin:12px 0;border-radius:18px;background:linear-gradient(180deg,#DFF3FF 0 70%,#8BD17C 70%);overflow:hidden}
-.gtrack .gstart,.gtrack .gflag{position:absolute;bottom:6px;font:700 13px var(--fh);color:#25234F}
-.gtrack .gstart{left:10px}.gtrack .gflag{right:10px;font-size:30px;bottom:18px}
-.gan{position:absolute;bottom:18px;left:6px;font-size:48px;line-height:1;transform-origin:50% 100%}
-.gan.fl{transform:scaleX(-1)}
-@media(max-width:860px){.gan{font-size:40px}}
+.gcv{display:block;width:100%;height:250px;border-radius:18px;margin:12px 0;background:#cfe}
+@media(max-width:860px){.gcv{height:210px}}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .meters div{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:15px}
 .meters i{display:block;height:12px;border-radius:99px;background:var(--lav);overflow:hidden}
@@ -375,11 +366,6 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
         <g clip-path="url(#lc)"><g id="liq"><path id="wave" d="M-200 0 Q-175 -8 -150 0 T-100 0 T-50 0 T0 0 T50 0 T100 0 T150 0 T200 0 T250 0 T300 0 T350 0 T400 0 V260 H-200Z"/></g></g>
         <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="none" stroke="#25234F" stroke-width="3" class="fl"></text>
       </svg><div class="yay2" id="yay2" hidden>Жарайсың!</div></div>
-      <div class="road" id="road" aria-hidden="true"><div class="lane" id="lane"></div>
-       <svg class="car" id="car" viewBox="0 0 120 60"><g id="carB"><path d="M6 40V30q0-5 6-6l16-3 12-13q3-3 7-3h26q5 0 8 4l11 12 14 3q6 1 6 7v9z" fill="#F26B63"/><path d="M44 21l8-9h22l9 9z" fill="#CFEFFF"/><path d="M62 12v9" stroke="#F26B63" stroke-width="3"/><rect x="104" y="30" width="9" height="5" rx="2" fill="#F6C453"/><rect x="6" y="31" width="6" height="5" rx="2" fill="#fff"/></g>
-        <g id="w1" class="wh"><circle cx="30" cy="44" r="10" fill="#25234F"/><circle cx="30" cy="44" r="4" fill="#EAE6F7"/><path d="M30 36v16M22 44h16" stroke="#EAE6F7" stroke-width="2"/></g>
-        <g id="w2" class="wh"><circle cx="90" cy="44" r="10" fill="#25234F"/><circle cx="90" cy="44" r="4" fill="#EAE6F7"/><path d="M90 36v16M82 44h16" stroke="#EAE6F7" stroke-width="2"/></g>
-        <g id="puff"><circle cx="2" cy="40" r="4" fill="#cfc9e6" opacity="0"/><circle cx="-6" cy="36" r="3" fill="#cfc9e6" opacity="0"/></g></svg></div>
       <div class="meters"><div><span>Ұқсастық</span><i><b id="mSim"></b></i></div><div id="mTrW"><span>Діріл</span><i><b id="mTr"></b></i></div></div>
       <p class="small" id="fMsg">«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.</p>
       <div class="row"><button class="btn fill" id="bLive">Бастау</button><button class="btn" id="bRef">Үлгіні жазу (логопед, 2 сек)</button><label class="btn">Үлгі файлы<input type="file" accept="audio/*" id="fRef" hidden></label></div>
@@ -390,7 +376,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
   <div class="cardx agame" id="aGame">
     <div class="ttl"><h2>Артикуляциялық ойындар</h2><span class="pill">Жұлдыз: <b id="gStars">0</b></span></div>
     <div class="stage" id="gSel"></div>
-    <div class="gtrack" id="gTrack"><span class="gstart">Старт</span><span class="gflag">🏁</span><div class="gan" id="gAn"></div></div>
+    <canvas id="gCv" class="gcv" aria-label="Ойын"></canvas>
     <div class="meters" style="grid-template-columns:1fr"><div><span id="gLbl"></span><i><b id="gBar"></b></i></div></div>
     <p class="small" id="gMsg"></p>
     <div class="row"><button class="btn fill" id="gGo">Бастау</button></div>
@@ -672,19 +658,6 @@ function drawFill(){
 function setLevel(v){
  const y=192-v*165,c=v>.8?'#3BA675':v>.45?'#F6C453':'#F26B63';
  $('liq').setAttribute('transform',`translate(${-((frameN*1.5)%100)},${y.toFixed(1)})`);$('wave').setAttribute('fill',c);
- driveCar(v);
-}
-let carX=0,carR=0,laneX=0;
-function driveCar(v){
- const car=$('car'),rd=$('road');if(!car||!rd)return;
- const sp=v<.06?0:v;carX+=sp*1.1;carR+=sp*18;laneX-=sp*9;
- const maxX=Math.max(0,rd.clientWidth-car.clientWidth);
- if(carX/100*rd.clientWidth>maxX)carX=0;
- car.style.left=(carX/100*rd.clientWidth)+'px';
- const bob=sp?Math.sin(frameN*.9)*1.5*sp:0;car.style.transform=`translateY(${bob.toFixed(1)}px)`;
- $('w1').style.transform=$('w2').style.transform=`rotate(${carR}deg)`;
- $('lane').style.backgroundPosition=laneX+'px 0';
- const p=$('puff').children;for(let i=0;i<p.length;i++){const ph=((frameN*.08+i*.5)%1);p[i].setAttribute('opacity',sp?(1-ph)*.7:0);p[i].setAttribute('cx',(2-i*8)-ph*14);}
 }
 function profile(an,buf,sr){
  an.getFloatFrequencyData(buf);const bw=sr/an.fftSize,v=[];
@@ -753,57 +726,154 @@ function drawHow(){const a=A[fsd],k=K.find(x=>x[0]===fsd),b=B[fsd]||{w:[]};
  $('fHow').innerHTML=`<div class="howart">${art(fsd)}</div><div><h3>«${esc(fsd)}» қалай айтылады</h3><ul>${(a&&a.ch?a.ch:[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${k?`<p><b>Жиі қате:</b> ${esc(k[2])}</p><p><b>Қалай қоямыз:</b> ${esc(k[3])}</p>`:''}<p class="small">Әріп толған соң мына сөздерді айтып көр:</p><div class="wchips">${b.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`;}
 $('fSnd').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fsd=b.dataset.fs;fLv=0;simV=trillV=0;drawFill();setLevel(0);drawHow();};
 drawFill();setLevel(0);drawHow();
-/* Артикуляциялық ойындар: жылқы, тоқылдақ, жылан, піл */
+/* Артикуляциялық ойындар: әр ойын бөлек */
 const GM=[
- {id:'horse',n:'Жылқы',e:'🐎',flip:1,m:'tap',h:'Тілді таңдайға «цок-цок» соқ — жылқы шауып барады!'},
- {id:'wood',n:'Тоқылдақ',e:'🐦',flip:1,m:'fast',h:'Тіл ұшымен жылдам «д-д-д-д-д» деп тықылда — тоқылдақ ағашты шоқиды!'},
- {id:'snake',n:'Жылан',e:'🐍',flip:0,m:'high',h:'Ұзақ «сссс» деп ысқыр — жылан стартан финишке жылжиды!'},
- {id:'ele',n:'Піл',e:'🐘',flip:1,m:'low',h:'Еріндi түтікше қылып, төмен дауыспен «уууу» деп гуілде — піл жүреді!'}];
-let gSel='snake',gLive=null,gP=0,gStars=0,gPrev=-120,gLastTap=0,gWin=0;
+ {id:'car',n:'Көлік',e:'🚗',m:'trill',h:'«Рррр» деп тілді дірілдет — көлік жүріп кетеді!'},
+ {id:'horse',n:'Жылқы',e:'🐎',m:'click',tap:1,h:'Тілді таңдайға «цок-цок» соқ — жылқы шауып барады!'},
+ {id:'wood',n:'Тоқылдақ',e:'🐦',m:'peck',tap:1,h:'Тіл ұшымен жылдам «д-д-д-д» де — тоқылдақ ағашпен жоғары өрмелейді!'},
+ {id:'snake',n:'Жылан',e:'🐍',m:'hiss',h:'Ұзақ «сссс» деп ысқыр — жылан финишке жылжиды!'},
+ {id:'ele',n:'Піл',e:'🐘',m:'hum',h:'Еріндi түтікше қылып, төмен «уууу» деп гуіла — піл жүреді!'}];
+let gSel='car',gLive=null,gStars=0,gWin=0;
+const gP={car:0,horse:0,wood:0,snake:0,ele:0};
+const gNew=()=>({amb:-80,sum:0,n:0,cal:0,thr:-48,sus:0,prev:-120,last:0,pend:null,streak:0,lastTap:0,st:0,stT:0,tr:0,fr:0,spd:0,sc:0,wr:0,parts:[]});
+let gS=gNew();
+const gCv=$('gCv'),gX=gCv.getContext('2d');
+function gSize(){const r=Math.min(2,window.devicePixelRatio||1),w=gCv.clientWidth,h=gCv.clientHeight;
+ if(gCv.width!==Math.round(w*r)||gCv.height!==Math.round(h*r)){gCv.width=Math.round(w*r);gCv.height=Math.round(h*r);}
+ gX.setTransform(r,0,0,r,0,0);return [w,h];}
+function gAc(buf,sr){let best=0;const n=1024,lo=Math.floor(sr/350),hi=Math.floor(sr/70);let e0=0;for(let i=0;i<n;i++)e0+=buf[i]*buf[i];if(!e0)return 0;
+ for(let l=lo;l<=hi;l+=2){let s=0;for(let i=0;i<n;i++)s+=buf[i]*buf[i+l];if(s>best)best=s;}return best/e0;}
+function gSense(g,now){
+ const {c,a,t,fb,tb,lb}=gLive,sr=c.sampleRate,S=gS,db=rmsDb(a,tb);
+ if(now<S.cal){S.sum+=db;S.n++;S.prev=db;S.st=3;return;}
+ if(S.n){S.amb=S.sum/S.n;S.thr=Math.max(-52,S.amb+14);S.n=0;$('gMsg').textContent=g.h;}
+ const loud=db>S.thr;let add=0,right=0,cen=0,hr=0,lr=0;
+ if(loud){a.getFloatFrequencyData(fb);const bw=sr/a.fftSize;let s=0,n=0,hi=0,lo=0;
+  for(let k=2;k<fb.length;k++){const m=Math.pow(10,fb[k]/20),f=k*bw;s+=f*m;n+=m;if(f>4000)hi+=m;if(f<1000)lo+=m;}
+  cen=s/(n||1);hr=hi/(n||1);lr=lo/(n||1);}
+ const onset=db>S.thr+3&&db-S.prev>9&&now-S.last>110;
+ if(onset){S.last=now;S.pend={t:now,pk:db,cen};}
+ let tapOk=false;
+ if(S.pend&&now-S.pend.t>=130){const p=S.pend;S.pend=null;if(db<p.pk-9)tapOk=true,S.pc=p.cen;}
+ if(g.m==='click'&&tapOk&&S.pc>1000){add=8;right=1;}
+ if(g.m==='peck'&&tapOk){const gap=now-S.lastTap;S.streak=(gap>90&&gap<340)?S.streak+1:1;S.lastTap=now;if(S.streak>=3){add=4;right=1;}}
+ if(g.m==='trill'&&loud){if(S.fr++%3===0)S.tr=trill(t,lb,sr);if(S.tr>.3)S.sus++;else S.sus=Math.max(0,S.sus-2);if(S.sus>4){add=S.tr*.5;right=1;}}
+ if(g.m==='hiss'){if(loud&&hr>.55&&cen>4300&&lr<.12)S.sus++;else S.sus=Math.max(0,S.sus-2);if(S.sus>8){add=.4;right=1;}}
+ if(g.m==='hum'){if(loud&&lr>.75&&cen<900&&gAc(lb,sr)>.5)S.sus++;else S.sus=Math.max(0,S.sus-2);if(S.sus>10){add=.4;right=1;}}
+ if(g.m!=='trill'&&g.m!=='hiss'&&g.m!=='hum'||!loud)S.tr*=.9;
+ S.prev=db;
+ if(right)S.stT=now+350;
+ S.st=now<S.stT?2:(loud?1:0);
+ if(add>0)S.spd=g.tap?1:S.spd+(1-S.spd)*.2;else S.spd*=g.tap?.96:.9;
+ if(!gWin&&add>0){gP[g.id]=Math.min(100,gP[g.id]+add);
+  if(gP[g.id]>=100){gWin=1;gStars++;$('gStars').textContent=gStars;$('gMsg').textContent='Жарайсың! Финишке жеттің! 🌟';gBurst();
+   setTimeout(()=>{gP[g.id]=0;gWin=0;if(gLive)$('gMsg').textContent=g.h;},2200);}}
+}
+function gBurst(){const W=gCv.clientWidth,H=gCv.clientHeight;for(let i=0;i<50;i++)gS.parts.push({k:'c',x:W*.5,y:H*.4,vx:(Math.random()-.5)*9,vy:-Math.random()*8-2,life:1,col:['#F26B63','#F6C453','#3BA675','#7C6FE0'][i%4]});}
+function gRR(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function gCar(x,S,t){x.save();x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.ellipse(40,10,42,5,0,0,7);x.fill();
+ x.translate(0,S.spd>.05?Math.sin(t*30)*1.3*S.spd:0);
+ x.fillStyle='#F26B63';gRR(x,0,-32,82,24,9);x.fill();
+ x.beginPath();x.moveTo(15,-32);x.lineTo(27,-50);x.lineTo(58,-50);x.lineTo(70,-32);x.closePath();x.fill();
+ x.fillStyle='#D8F1FF';x.beginPath();x.moveTo(22,-34);x.lineTo(30,-46);x.lineTo(40,-46);x.lineTo(40,-34);x.closePath();x.fill();
+ x.beginPath();x.moveTo(44,-34);x.lineTo(44,-46);x.lineTo(56,-46);x.lineTo(63,-34);x.closePath();x.fill();
+ x.fillStyle='#F6C453';x.fillRect(76,-26,6,6);x.fillStyle='#fff';x.fillRect(0,-26,4,6);
+ [20,62].forEach(cx=>{x.save();x.translate(cx,-6);x.fillStyle='#25234F';x.beginPath();x.arc(0,0,10,0,7);x.fill();x.rotate(S.wr);x.strokeStyle='#EAE6F7';x.lineWidth=2;x.beginPath();x.moveTo(-7,0);x.lineTo(7,0);x.moveTo(0,-7);x.lineTo(0,7);x.stroke();x.fillStyle='#EAE6F7';x.beginPath();x.arc(0,0,3,0,7);x.fill();x.restore();});
+ x.restore();}
+function gHorse(x,S,t){const sp=S.spd,ph=t*(7+sp*9);x.save();x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(36,10,42,5,0,0,7);x.fill();
+ x.translate(0,-Math.abs(Math.sin(ph))*5*sp);const br='#A5683A',dk='#4a2c14';
+ x.strokeStyle=dk;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(4,-50);x.quadraticCurveTo(-14,-46+Math.sin(ph)*5,-12,-24);x.stroke();
+ [[14,0],[24,2.2],[46,3.4],[56,1.2]].forEach(([lx,o],i)=>{const a=Math.sin(ph+o)*.8*sp+(sp?0:.04*i);x.strokeStyle=i%2?'#8A522A':'#7a4824';x.lineWidth=6;x.beginPath();x.moveTo(lx,-34);const kx=lx+Math.sin(a)*14,ky=-18;x.lineTo(kx,ky);x.lineTo(kx+Math.sin(a*1.4)*10,0);x.stroke();x.fillStyle=dk;x.beginPath();x.arc(kx+Math.sin(a*1.4)*10,0,3.4,0,7);x.fill();});
+ x.fillStyle=br;x.beginPath();x.ellipse(34,-44,32,16,0,0,7);x.fill();
+ x.beginPath();x.moveTo(52,-52);x.lineTo(64,-76);x.lineTo(76,-70);x.lineTo(64,-38);x.closePath();x.fill();
+ x.beginPath();x.ellipse(78,-68,14,8,.55,0,7);x.fill();
+ x.fillStyle='#8A522A';x.beginPath();x.moveTo(64,-76);x.lineTo(62,-86);x.lineTo(69,-78);x.fill();
+ x.strokeStyle=dk;x.lineWidth=5;x.beginPath();x.moveTo(54,-54);x.quadraticCurveTo(58,-70,62,-76);x.stroke();
+ x.fillStyle='#fff';x.beginPath();x.arc(74,-72,3,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(75,-72,1.6,0,7);x.fill();x.restore();}
+function gEle(x,S,t){const sp=S.spd,ph=t*(4+sp*5);x.save();x.fillStyle='rgba(0,0,0,.2)';x.beginPath();x.ellipse(36,10,44,5,0,0,7);x.fill();
+ const g1='#9AA3B5',g2='#8892A6';
+ [[8,0],[44,Math.PI],[22,Math.PI],[58,0]].forEach(([lx,o],i)=>{const lift=Math.max(0,Math.sin(ph+o))*5*sp;x.fillStyle=i<2?g2:g1;gRR(x,lx-5,-28-lift,11,28,4);x.fill();});
+ x.fillStyle=g1;x.beginPath();x.ellipse(32,-46,36,27,0,0,7);x.fill();
+ x.strokeStyle=g2;x.lineWidth=3;x.beginPath();x.moveTo(-4,-50);x.quadraticCurveTo(-12,-40,-8,-32+Math.sin(ph)*3);x.stroke();
+ x.fillStyle=g1;x.beginPath();x.arc(68,-54,20,0,7);x.fill();
+ x.strokeStyle=g1;x.lineWidth=11;x.lineCap='round';x.beginPath();x.moveTo(82,-50);x.quadraticCurveTo(100+Math.sin(ph)*3,-36,92+Math.sin(ph*.9)*5,-8);x.stroke();
+ x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.moveTo(80,-44);x.quadraticCurveTo(92,-30,100,-30);x.stroke();
+ x.fillStyle=g2;x.save();x.translate(56,-54);x.rotate(Math.sin(ph*1.2)*.12*(sp+.3));x.beginPath();x.ellipse(0,0,13,18,0,0,7);x.fill();x.restore();
+ x.fillStyle='#25234F';x.beginPath();x.arc(74,-60,2.6,0,7);x.fill();x.restore();}
+function gWood(x,S,t){const sp=S.spd,pk=sp>.05?-Math.abs(Math.sin(t*26))*6:0;x.save();
+ x.strokeStyle='#4a2c14';x.lineWidth=2.5;x.beginPath();x.moveTo(4,6);x.lineTo(-2,10);x.moveTo(10,10);x.lineTo(4,14);x.stroke();
+ x.fillStyle='#1e1c44';x.beginPath();x.moveTo(12,14);x.lineTo(26,34);x.lineTo(14,34);x.closePath();x.fill();
+ x.fillStyle='#2F2D5E';x.beginPath();x.ellipse(12,2,10,17,0,0,7);x.fill();
+ x.fillStyle='#EDE7FF';x.beginPath();x.ellipse(7,4,5,12,0,0,7);x.fill();
+ x.save();x.translate(pk,0);x.fillStyle='#2F2D5E';x.beginPath();x.arc(8,-17,9,0,7);x.fill();
+ x.fillStyle='#E0443C';x.beginPath();x.arc(10,-20,8,Math.PI,Math.PI*1.9);x.lineTo(10,-20);x.fill();
+ x.fillStyle='#F6C453';x.beginPath();x.moveTo(0,-20);x.lineTo(-13,-16);x.lineTo(0,-13);x.closePath();x.fill();
+ x.fillStyle='#fff';x.beginPath();x.arc(6,-18,3,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(5,-18,1.5,0,7);x.fill();x.restore();x.restore();}
+function gSnake(x,S,t,hx,gy){const sp=S.spd,N=44,L=Math.min(150,hx-14),pts=[];
+ for(let i=0;i<=N;i++){const xx=hx-L*i/N;pts.push([xx,gy-12+Math.sin(xx*.07-t*(5+sp*11))*(5+5*sp)*(1-i/N*.4)]);}
+ x.lineCap='round';
+ for(let i=0;i<N;i++){x.strokeStyle=i%6<3?'#3BA675':'#2E8F61';x.lineWidth=5+10*(1-i/N);x.beginPath();x.moveTo(pts[i][0],pts[i][1]);x.lineTo(pts[i+1][0],pts[i+1][1]);x.stroke();}
+ const [px,py]=pts[0];x.fillStyle='#3BA675';x.beginPath();x.ellipse(px+6,py-1,13,10,0,0,7);x.fill();
+ if(Math.sin(t*10)>.2){x.strokeStyle='#E0443C';x.lineWidth=2;x.beginPath();x.moveTo(px+18,py);x.lineTo(px+28,py);x.moveTo(px+28,py);x.lineTo(px+33,py-3);x.moveTo(px+28,py);x.lineTo(px+33,py+3);x.stroke();}
+ x.fillStyle='#fff';x.beginPath();x.arc(px+8,py-5,3.4,0,7);x.fill();x.fillStyle='#000';x.beginPath();x.arc(px+9,py-5,1.7,0,7);x.fill();}
+function gFlag(x,fx,gy,top){x.strokeStyle='#25234F';x.lineWidth=3;x.beginPath();x.moveTo(fx,gy);x.lineTo(fx,top);x.stroke();
+ for(let r=0;r<3;r++)for(let c=0;c<4;c++){x.fillStyle=(r+c)%2?'#fff':'#25234F';x.fillRect(fx+c*7,top+r*7,7,7);}}
+function gRender(){
+ const [W,H]=gSize(),x=gX,g=GM.find(q=>q.id===gSel),S=gS,p=gP[gSel]/100,t=performance.now()/1000,GY=Math.round(H*.8);
+ S.sc+=S.spd*3.4;S.wr+=S.spd*.5;
+ const th={car:['#8fd3ff','#eaf8ff','#B9DDB0','#8CC37F','#3a3860'],horse:['#9ad8ff','#fff6d8','#B8E0A0','#8BD17C','#8BD17C'],wood:['#bfe9c4','#f3fff0','#9ED5A4','#7BC47F','#7BC47F'],snake:['#ffd98a','#fff3d6','#F0CE90','#E8C070','#E8C070'],ele:['#ffcf9a','#fff1d2','#E3B77A','#D9B26B','#D9B26B']}[gSel];
+ const sk=x.createLinearGradient(0,0,0,GY);sk.addColorStop(0,th[0]);sk.addColorStop(1,th[1]);x.fillStyle=sk;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(255,226,122,.35)';x.beginPath();x.arc(W*.84,H*.2,38,0,7);x.fill();x.fillStyle='#FFE27A';x.beginPath();x.arc(W*.84,H*.2,24,0,7);x.fill();
+ x.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<3;i++){const cx=(((i*W/2.4-t*7-S.sc*.15)%(W+140))+W+140)%(W+140)-70,cy=H*(.14+.1*(i%2));x.beginPath();x.arc(cx,cy,14,0,7);x.arc(cx+16,cy-6,17,0,7);x.arc(cx+32,cy,13,0,7);x.fill();}
+ x.fillStyle=th[2];x.beginPath();x.moveTo(0,GY);for(let i=0;i<=W;i+=10)x.lineTo(i,GY-26-Math.sin((i+S.sc*.25)*.012)*16-Math.sin((i+S.sc*.25)*.03)*5);x.lineTo(W,GY);x.fill();
+ x.fillStyle=th[3];x.fillRect(0,GY,W,H-GY);
+ let ax=40+p*(W-140),by=GY+10;
+ if(gSel==='car'){x.fillStyle=th[4];x.fillRect(0,GY-4,W,H-GY+4);x.fillStyle='rgba(255,255,255,.8)';for(let i=-1;i<W/44+2;i++)x.fillRect(i*44-((S.sc*2)%44),GY+(H-GY)/2,24,4);}
+ if(gSel==='horse'){for(let i=-1;i<W/90+2;i++){const px=i*90-(S.sc*.9%90);x.fillStyle='#fff';x.fillRect(px,GY-26,7,28);x.fillRect(px,GY-22,90,4);x.fillRect(px,GY-12,90,4);}}
+ if(gSel==='ele'){for(let i=-1;i<W/230+2;i++){const px=i*230-(S.sc*.6%230)+40;x.fillStyle='#7a5230';x.fillRect(px,GY-50,7,50);x.fillStyle='#5E9E4C';x.beginPath();x.ellipse(px+3,GY-56,34,10,0,0,7);x.fill();}}
+ if(gSel==='snake'){for(let i=-1;i<W/170+2;i++){const px=i*170-(S.sc*.8%170)+60;x.fillStyle='#4F9E5C';gRR(x,px,GY-34,9,34,4);x.fill();gRR(x,px-9,GY-26,6,14,3);x.fill();gRR(x,px+12,GY-22,6,12,3);x.fill();}}
+ if(gSel==='wood'){x.fillStyle='#9a6a3a';const tx=W*.5-17;gRR(x,tx,0,34,GY+2,4);x.fill();x.fillStyle='rgba(0,0,0,.12)';for(let i=0;i<8;i++)x.fillRect(tx+6+(i%3)*9,i*34,3,18);x.fillStyle='#5E9E4C';x.beginPath();x.arc(W*.5,14,56,0,7);x.fill();}
+ x.fillStyle='rgba(255,255,255,.9)';x.font='700 12px sans-serif';
+ if(gSel==='wood'){gFlag(x,W*.5+60,GY,22);x.fillStyle='#25234F';x.fillText('Финиш',W*.5+54,18);x.fillText('Старт',W*.5+22,GY+14);}
+ else{x.fillStyle='#25234F';x.fillRect(30,GY-10,3,22);x.fillText('Старт',22,GY+26);gFlag(x,W-42,GY,GY-46);}
+ // actor
+ x.save();
+ if(gSel==='wood'){const wy=GY-24-p*(GY-80);x.translate(W*.5+17,wy);gWood(x,S,t);
+  if(S.spd>.3&&S.fr%2===0)S.parts.push({k:'w',x:W*.5+12,y:wy-18,vx:-1-Math.random()*2,vy:-1.5+Math.random(),life:1});}
+ else if(gSel==='snake'){gSnake(x,S,t,ax+70,GY+4);if(S.spd>.3)S.fr++;}
+ else{x.translate(ax,by);({car:gCar,horse:gHorse,ele:gEle})[gSel](x,S,t);
+  if(S.spd>.25&&(S.fr++%3===0))S.parts.push({k:'d',x:ax+2,y:by-4,vx:-1-Math.random(),vy:-.6-Math.random()*.5,life:1});}
+ x.restore();
+ if(gSel==='wood')S.fr++;
+ // particles
+ S.parts=S.parts.filter(q=>q.life>0);S.parts.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.life-=q.k==='c'?.012:.03;
+  if(q.k==='d'){x.fillStyle=`rgba(255,255,255,${q.life*.6})`;x.beginPath();x.arc(q.x,q.y,5*(2-q.life),0,7);x.fill();}
+  else if(q.k==='w'){q.vy+=.25;x.fillStyle=`rgba(154,106,58,${q.life})`;x.fillRect(q.x,q.y,4,3);}
+  else{q.vy+=.25;x.fillStyle=q.col;x.fillRect(q.x,q.y,6,6);}});
+ // HUD
+ const hud=!gLive?'Бастау түймесін бас':S.st===3?'🤫 Тыныш тұрыңыз…':S.st===2?'✅ Дұрыс!':S.st===1?'🎤 Дыбыс басқа':'🎤 Тыңдап тұрмын';
+ x.font='700 13px sans-serif';const tw=x.measureText(hud).width+20;
+ x.fillStyle=S.st===2?'#3BA675':S.st===1?'#F26B63':'rgba(37,35,79,.75)';gRR(x,10,10,tw,26,13);x.fill();x.fillStyle='#fff';x.fillText(hud,20,28);
+ if(gWin){x.fillStyle='rgba(59,166,117,.95)';gRR(x,W/2-90,H*.3,180,46,23);x.fill();x.fillStyle='#fff';x.font='700 22px sans-serif';x.textAlign='center';x.fillText('Жарайсың! 🌟',W/2,H*.3+31);x.textAlign='left';}
+ $('gBar').style.width=gP[gSel]+'%';
+}
 function gDraw(){
  $('gSel').innerHTML=GM.map(g=>`<button class="chip" data-g="${g.id}" aria-pressed="${g.id===gSel}">${g.e} ${g.n}</button>`).join('');
- const g=GM.find(x=>x.id===gSel);$('gAn').textContent=g.e;$('gAn').classList.toggle('fl',!!g.flip);
- $('gLbl').textContent=g.n+' жолда';if(!gLive)$('gMsg').textContent=g.h;gShow();
+ const g=GM.find(x=>x.id===gSel);$('gLbl').textContent=g.n+' жолда';if(!gLive)$('gMsg').textContent=g.h;gRender();
 }
-function gShow(){
- const tr=$('gTrack'),an=$('gAn'),w=Math.max(0,tr.clientWidth-an.offsetWidth-44);
- const g=GM.find(x=>x.id===gSel),t=performance.now()/1000;let y=0,r=0;
- if(gLive&&gLive.moving){if(g.id==='horse'||g.id==='ele')y=-Math.abs(Math.sin(t*9))*8;if(g.id==='wood')r=Math.sin(t*28)*14;if(g.id==='snake')y=Math.sin(t*14)*2;}
- an.style.left=(6+gP/100*w)+'px';an.style.transform=`${g.flip?'scaleX(-1) ':''}translateY(${y}px) rotate(${r}deg)`;
- $('gBar').style.width=gP+'%';
-}
-function gLoop(){
- if(!gLive)return;
- const {c,a,fb,tb}=gLive,sr=c.sampleRate,now=performance.now(),db=rmsDb(a,tb),loud=db>-45,g=GM.find(x=>x.id===gSel);
- let add=0,mv=false;
- if(!gWin){
-  const onset=db>-42&&db-gPrev>7&&now-gLastTap>90;
-  if(onset){const gap=now-gLastTap;gLastTap=now;
-   if(g.m==='tap'&&gap>140){add=7;mv=true;}
-   if(g.m==='fast'&&gap<320){add=4;mv=true;}}
-  if(loud&&(g.m==='high'||g.m==='low')){
-   a.getFloatFrequencyData(fb);const bw=sr/a.fftSize;let s=0,n=0,hi=0,tot=0;
-   for(let k=2;k<fb.length;k++){const m=Math.pow(10,fb[k]/20),f=k*bw;s+=f*m;n+=m;tot+=m;if(f>4000)hi+=m;}
-   const cen=s/(n||1),hr=hi/(tot||1);
-   if(g.m==='high'&&cen>4500&&hr>.5){add=.45;mv=true;}
-   if(g.m==='low'&&cen<1000){add=.4;mv=true;}}
- }
- gPrev=db;gLive.moving=mv||(gLive.moving&&now-gLive.mt<250);if(mv)gLive.mt=now;
- gP=Math.min(100,gP+add);
- if(gP>=100&&!gWin){gWin=1;gStars++;$('gStars').textContent=gStars;$('gMsg').textContent='Жарайсың! Финишке жеттің! 🌟';setTimeout(()=>{gP=0;gWin=0;if(gLive)$('gMsg').textContent=g.h;},1800);}
- gShow();requestAnimationFrame(gLoop);
-}
+function gLoop(){if(!gLive)return;gSense(GM.find(q=>q.id===gSel),performance.now());gRender();requestAnimationFrame(gLoop);}
 async function gStart(){
  if(gLive){gStop();return;}
  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  gLive=makeChain(ac().createMediaStreamSource(s));gLive.stream=s;gLive.mt=0;$('gGo').textContent='Тоқтату';gP=0;gPrev=-120;requestAnimationFrame(gLoop);}
+  gLive=makeChain(ac().createMediaStreamSource(s));gLive.stream=s;gS=gNew();gS.cal=performance.now()+900;gP[gSel]=0;$('gMsg').textContent='Тыныш тұрыңыз, шуды өлшеп жатырмын…';$('gGo').textContent='Тоқтату';requestAnimationFrame(gLoop);}
  catch(e){$('gMsg').textContent='Микрофон ашылмады. Браузерде микрофонға рұқсат беріңіз.';}
 }
-function gStop(){if(!gLive)return;gLive.stream.getTracks().forEach(t=>t.stop());gLive=null;gP=0;$('gGo').textContent='Бастау';gDraw();}
+function gStop(){if(!gLive)return;gLive.stream.getTracks().forEach(t=>t.stop());gLive=null;gS=gNew();gP[gSel]=0;gWin=0;$('gGo').textContent='Бастау';gDraw();}
 $('gGo').onclick=gStart;
-$('gSel').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;gSel=b.dataset.g;gP=0;gDraw();};
+$('gSel').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===gSel)return;gStop();gSel=b.dataset.g;gS=gNew();gDraw();};
+addEventListener('resize',()=>{if(!gLive)gRender();});
 gDraw();
-window.__emu={gSet(v,id){if(id)gSel=id;gP=v;gDraw();gP=v;gShow()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
+window.__emu={gSet(v,id){if(id)gSel=id;gP[gSel]=v;gDraw()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
 
 let io=null;
 if(!calm&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{threshold:.08});
@@ -832,6 +902,6 @@ show('see');
 }
 </script>
 
-<script type="module" src="intro.js?v=1796820025"></script>
+<script type="module" src="intro.js?v=1796820628"></script>
 <script>try{if(/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}</script>
 </body></html>
