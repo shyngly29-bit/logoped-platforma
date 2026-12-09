@@ -221,6 +221,19 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
 @media(max-width:860px){.lesson{grid-template-columns:1fr}}
 @media(max-width:640px){.oyu.l,.oyu.r{width:80px;opacity:.3}.hgrid{grid-template-columns:1fr;justify-items:center;text-align:center}.portrait{width:min(240px,70vw)}.facts span{justify-content:center}.quote{margin-inline:auto}.tl{gap:6px}.tl button{font-size:12px;min-height:60px;border-radius:16px}.wcard{grid-template-columns:1fr}.wcard .art{max-width:170px;margin:0 auto;order:2}.artbig{grid-template-columns:1fr}.lv{grid-template-columns:1fr auto 1fr auto 1fr;gap:2px}.lv .arr{font-size:18px}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:800}}
 @media(min-width:1600px){body{font-size:19px}.wrap{max-width:1560px}}
+.btn.big{min-height:56px;font-size:18px;padding:12px 30px}
+.btn:active,.chip:active{transform:scale(.97)}
+details.pro{margin:12px 0;border:2px dashed var(--line);border-radius:16px;padding:2px 14px 10px;background:rgba(255,255,255,.6)}
+details.pro summary{cursor:pointer;font:800 15px var(--fb);color:var(--ind);min-height:44px;display:flex;align-items:center}
+details.pro[open] summary{margin-bottom:8px}
+#gSel{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px}
+#gSel .chip{border-radius:16px;min-height:52px;font-size:16px;text-align:center}
+@media(max-width:860px){.btn.big{width:100%;justify-content:center}#fSvg{width:min(62vw,230px)}}
+body.present details.pro{display:none}
+body.present #fSvg{width:min(60vh,480px)}
+body.present .small,body.present .apphead p{font-size:24px}
+body.present .btn{font-size:22px;min-height:64px}
+body.present .gcv{height:min(46vh,420px)}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv.pre{opacity:1;transform:none}}
 </style>
 
@@ -283,7 +296,8 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
       </svg><div class="yay2" id="yay2" hidden>Жарайсың!</div></div>
       <div class="meters"><div><span>Ұқсастық</span><i><b id="mSim"></b></i></div><div id="mTrW"><span>Діріл</span><i><b id="mTr"></b></i></div></div>
       <p class="small" id="fMsg">«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.</p>
-      <div class="row"><button class="btn fill" id="bLive">Бастау</button><button class="btn" id="bRef">Үлгіні жазу (логопед, 2 сек)</button><label class="btn">Үлгі файлы<input type="file" accept="audio/*" id="fRef" hidden></label></div>
+      <div class="row"><button class="btn fill big" id="bLive">Бастау</button></div>
+      <details class="pro"><summary>Логопедке: үлгі жазу</summary><div class="row"><button class="btn" id="bRef">Үлгіні жазу (логопед, 2 сек)</button><label class="btn">Үлгі файлы<input type="file" accept="audio/*" id="fRef" hidden></label></div></details>
     </div>
     <div class="inst live"><h3><span class="tag">Тірі</span>Дыбыстың суреті</h3><div class="spec tall"><canvas id="spL"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div><p class="small">Сөйлеген кезде сурет оңнан солға жылжиды. Р дыбысында тік сызықтар — тілдің дірілі.</p></div>
   </div>
@@ -296,6 +310,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
     <p class="small" id="gMsg"></p>
     <div class="row"><button class="btn fill" id="gGo">Бастау</button></div>
   </div>
+  <details class="pro" id="proCmp"><summary>Логопедке: үлгі мен баланы салыстыру</summary>
   <h2 class="sh">Үлгі мен баланы салыстыру</h2>
   <div class="spgrid">
     <div class="inst rv"><h3><span class="tag">Үлгі</span>Логопед</h3><div class="spec"><canvas id="spA"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div>
@@ -309,6 +324,7 @@ body.shot .hero,body.shot footer{display:none}body.shot *{animation:none!importa
     <div class="rv"><h3>С мен Ш</h3><p>С — ең жоғарыдағы бұлыңғыр жолақ. Ш — одан төменірек. Бала өз жолағы үлгімен бір биіктікте ме, соны көреді.</p></div>
     <div class="rv"><h3>Микрофон ашылмаса</h3><p>Телефонға дауыс жазып, «Аудиофайл» батырмасымен жүктеңіз. Браузерде микрофонға рұқсат беріңіз.</p></div>
   </div>
+  </details>
 </section>
 
 <section id="v-kz" hidden>
@@ -571,7 +587,7 @@ function drawFill(){
  if(!live)$('fMsg').textContent=(REF[fsd]||fsd==='Р')?'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.':'Алдымен логопед осы дыбыстың үлгісін жазады: «Үлгіні жазу» батырмасы.';
 }
 function setLevel(v){
- const y=192-v*165,c=v>.8?'#3BA675':v>.45?'#F6C453':'#F26B63';
+ const y=192-v*165,c=v>.8?'#3BA675':v>.45?'#F6C453':'#9C8AE8';
  $('liq').setAttribute('transform',`translate(${-((frameN*1.5)%100)},${y.toFixed(1)})`);$('wave').setAttribute('fill',c);
 }
 function profile(an,buf,sr){
@@ -770,7 +786,7 @@ function gRender(){
  // HUD
  const hud=!gLive?'Бастау түймесін бас':S.st===3?'🤫 Тыныш тұрыңыз…':S.st===2?'✅ Дұрыс!':S.st===1?'🎤 Дыбыс басқа':'🎤 Тыңдап тұрмын';
  x.font='700 13px sans-serif';const tw=x.measureText(hud).width+20;
- x.fillStyle=S.st===2?'#3BA675':S.st===1?'#F26B63':'rgba(37,35,79,.75)';gRR(x,10,10,tw,26,13);x.fill();x.fillStyle='#fff';x.fillText(hud,20,28);
+ x.fillStyle=S.st===2?'#3BA675':S.st===1?'#E59A2F':'rgba(37,35,79,.75)';gRR(x,10,10,tw,26,13);x.fill();x.fillStyle='#fff';x.fillText(hud,20,28);
  if(gWin){x.fillStyle='rgba(59,166,117,.95)';gRR(x,W/2-90,H*.3,180,46,23);x.fill();x.fillStyle='#fff';x.font='700 22px sans-serif';x.textAlign='center';x.fillText('Жарайсың! 🌟',W/2,H*.3+31);x.textAlign='left';}
  $('gBar').style.width=gP[gSel]+'%';
 }
@@ -805,6 +821,7 @@ Object.keys(views).forEach(k=>$('t-'+k).onclick=()=>{show(k);try{history.replace
 const Q=new URLSearchParams(location.search);
 if(Q.has('demo')&&!P.length){P=JSON.parse(JSON.stringify(SEED));stage=P[0].st;}
 if(Q.has('shot')){document.body.classList.add('shot');io=null;}
+if(Q.has('present'))document.body.classList.add('present');
 const h0=location.hash.slice(1);
 show('see');
 (function(){const st=$('story');if(!st)return;const caps=[...st.querySelectorAll('.cap')],dots=[...st.querySelectorAll('.sdots i')],sg=$('sSg'),liq=$('sLiq'),wv=$('sWave');
