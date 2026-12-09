@@ -1,6 +1,6 @@
 <!doctype html><html lang="kk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Енді мен үйретемін — Дыбысты көремін</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0e0d26"><link rel="apple-touch-icon" href="assets/icons/icon-180.png"><link rel="icon" href="assets/icons/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <script>(function(){var d=document.documentElement;if(!/[?&](static|shot)(=|&|$)/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("has3d");if(/[?&]clean/.test(location.search))d.classList.add("clean");setTimeout(function(){if(!window.__i3ok)d.classList.remove("has3d")},6000)}})();</script>
-<link rel="stylesheet" href="intro.css?v=1796820628">
+<link rel="stylesheet" href="intro.css?v=1796821899">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 </head><body>
 <div id="i3" aria-label="Кіріспе">
@@ -745,21 +745,22 @@ function gAc(buf,sr){let best=0;const n=1024,lo=Math.floor(sr/350),hi=Math.floor
  for(let l=lo;l<=hi;l+=2){let s=0;for(let i=0;i<n;i++)s+=buf[i]*buf[i+l];if(s>best)best=s;}return best/e0;}
 function gSense(g,now){
  const {c,a,t,fb,tb,lb}=gLive,sr=c.sampleRate,S=gS,db=rmsDb(a,tb);
- if(now<S.cal){S.sum+=db;S.n++;S.prev=db;S.st=3;return;}
- if(S.n){S.amb=S.sum/S.n;S.thr=Math.max(-52,S.amb+14);S.n=0;$('gMsg').textContent=g.h;}
+ if(now<S.cal){S.sum+=db;S.n++;S.prev=db;S.st=3;a.getFloatFrequencyData(fb);if(!S.am)S.am=new Float32Array(fb.length);for(let k=0;k<fb.length;k++)S.am[k]+=Math.pow(10,fb[k]/20);return;}
+ if(S.n){S.amb=S.sum/S.n;S.thr=Math.max(-50,S.amb+18);for(let k=0;k<S.am.length;k++)S.am[k]/=S.n;S.n=0;$('gMsg').textContent=g.h;}
+ const dt=Math.min(100,now-(S.lt||now)),k16=dt/16.7;S.lt=now;
  const loud=db>S.thr;let add=0,right=0,cen=0,hr=0,lr=0;
- if(loud){a.getFloatFrequencyData(fb);const bw=sr/a.fftSize;let s=0,n=0,hi=0,lo=0;
-  for(let k=2;k<fb.length;k++){const m=Math.pow(10,fb[k]/20),f=k*bw;s+=f*m;n+=m;if(f>4000)hi+=m;if(f<1000)lo+=m;}
-  cen=s/(n||1);hr=hi/(n||1);lr=lo/(n||1);}
+ if(loud){a.getFloatFrequencyData(fb);const bw=sr/a.fftSize;let s=0,n=0,hi=0,mid=0,s5=0,n5=0,lo7=0,lo15=0;
+  for(let k=2;k<fb.length;k++){const f=k*bw;if(f<100||f>10000)continue;const m=Math.max(0,Math.pow(10,fb[k]/20)-1.5*S.am[k]);s+=f*m;n+=m;if(f>4000)hi+=m;if(f>=1000&&f<3500)mid+=m;if(f<=5000){s5+=f*m;n5+=m;if(f<700)lo7+=m;if(f<1500)lo15+=m;}}
+  cen=s/(n||1);hr=hi/(n||1);S.md=mid/(n||1);lr=lo7/(n5||1);S.cen5=s5/(n5||1);S.l15=lo15/(n5||1);}
  const onset=db>S.thr+3&&db-S.prev>9&&now-S.last>110;
  if(onset){S.last=now;S.pend={t:now,pk:db,cen};}
  let tapOk=false;
- if(S.pend&&now-S.pend.t>=130){const p=S.pend;S.pend=null;if(db<p.pk-9)tapOk=true,S.pc=p.cen;}
+ if(S.pend&&now-S.pend.t>=130){const p=S.pend;S.pend=null;if(db<p.pk-12)tapOk=true,S.pc=p.cen;}
  if(g.m==='click'&&tapOk&&S.pc>1000){add=8;right=1;}
  if(g.m==='peck'&&tapOk){const gap=now-S.lastTap;S.streak=(gap>90&&gap<340)?S.streak+1:1;S.lastTap=now;if(S.streak>=3){add=4;right=1;}}
- if(g.m==='trill'&&loud){if(S.fr++%3===0)S.tr=trill(t,lb,sr);if(S.tr>.3)S.sus++;else S.sus=Math.max(0,S.sus-2);if(S.sus>4){add=S.tr*.5;right=1;}}
- if(g.m==='hiss'){if(loud&&hr>.55&&cen>4300&&lr<.12)S.sus++;else S.sus=Math.max(0,S.sus-2);if(S.sus>8){add=.4;right=1;}}
- if(g.m==='hum'){if(loud&&lr>.75&&cen<900&&gAc(lb,sr)>.5)S.sus++;else S.sus=Math.max(0,S.sus-2);if(S.sus>10){add=.4;right=1;}}
+ if(g.m==='trill'&&loud){if(now-(S.trT||0)>50){S.trT=now;S.tr=trill(t,lb,sr);}if(S.tr>.4&&S.l15>.5)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>80){add=S.tr*.5*k16;right=1;}}
+ if(g.m==='hiss'){if(loud&&hr>.75&&S.md<.15&&cen>5000)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>170){add=.4*k16;right=1;}}
+ if(g.m==='hum'){if(loud&&lr>.7&&S.cen5<650&&gAc(tb,sr)>.6)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>230){add=.4*k16;right=1;}}
  if(g.m!=='trill'&&g.m!=='hiss'&&g.m!=='hum'||!loud)S.tr*=.9;
  S.prev=db;
  if(right)S.stT=now+350;
@@ -865,15 +866,18 @@ function gLoop(){if(!gLive)return;gSense(GM.find(q=>q.id===gSel),performance.now
 async function gStart(){
  if(gLive){gStop();return;}
  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-  gLive=makeChain(ac().createMediaStreamSource(s));gLive.stream=s;gS=gNew();gS.cal=performance.now()+900;gP[gSel]=0;$('gMsg').textContent='Тыныш тұрыңыз, шуды өлшеп жатырмын…';$('gGo').textContent='Тоқтату';requestAnimationFrame(gLoop);}
+  gBegin(makeChain(ac().createMediaStreamSource(s)),s);}
  catch(e){$('gMsg').textContent='Микрофон ашылмады. Браузерде микрофонға рұқсат беріңіз.';}
+}
+function gBegin(ch,s){
+ {gLive=ch;gLive.stream=s;gS=gNew();gS.cal=performance.now()+900;gP[gSel]=0;$('gMsg').textContent='Тыныш тұрыңыз, шуды өлшеп жатырмын…';$('gGo').textContent='Тоқтату';requestAnimationFrame(gLoop);}
 }
 function gStop(){if(!gLive)return;gLive.stream.getTracks().forEach(t=>t.stop());gLive=null;gS=gNew();gP[gSel]=0;gWin=0;$('gGo').textContent='Бастау';gDraw();}
 $('gGo').onclick=gStart;
 $('gSel').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===gSel)return;gStop();gSel=b.dataset.g;gS=gNew();gDraw();};
 addEventListener('resize',()=>{if(!gLive)gRender();});
 gDraw();
-window.__emu={gSet(v,id){if(id)gSel=id;gP[gSel]=v;gDraw()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
+window.__emu={gBegin,gStop,gGet(){return [gP[gSel],gS.st,+gS.thr.toFixed(0),+(gS.cen5||0).toFixed(0)]},gSet(v,id){if(id)gSel=id;gP[gSel]=v;gDraw()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
 
 let io=null;
 if(!calm&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{threshold:.08});
@@ -902,6 +906,6 @@ show('see');
 }
 </script>
 
-<script type="module" src="intro.js?v=1796820628"></script>
+<script type="module" src="intro.js?v=1796821899"></script>
 <script>try{if(/^https?:$/.test(location.protocol)&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}</script>
 </body></html>
