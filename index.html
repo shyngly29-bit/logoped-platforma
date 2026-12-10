@@ -580,11 +580,19 @@ const SND=Object.keys(B);let fsd='Р',stars=0,live=null,fLv=0,holdT=0,frameN=0,t
 let REF={};try{REF=JSON.parse(localStorage.getItem('emu-refs'))||{}}catch(e){}
 const saveRef=()=>{try{localStorage.setItem('emu-refs',JSON.stringify(REF))}catch(e){}};
 const BANDS=Array.from({length:25},(_,i)=>150*Math.pow(8000/150,i/24));
+/* Жуық үлгілер: [жиілік Гц, күші дБ, ені октава]. Логопед жазған үлгі бұлардан басым. */
+const DEF=Object.fromEntries(Object.entries({
+ 'Ш':[[3000,30,.6],[5000,18,.5]],'С':[[6500,32,.5]],'Һ':[[900,18,1],[2200,16,1]],
+ 'Л':[[300,34,.6],[1100,20,.4],[2800,12,.35]],'Ң':[[250,38,.6],[1200,10,.5],[2400,16,.35]],
+ 'Қ':[[500,20,.6],[1300,28,.6]],'Ғ':[[250,30,.5],[1100,24,.7]],
+ 'Ү':[[300,36,.5],[1700,24,.35],[2500,18,.35]],'Ұ':[[350,36,.5],[800,28,.4],[2500,10,.35]],
+ 'Ө':[[450,36,.5],[1450,26,.35],[2500,16,.35]]
+}).map(([d,peaks])=>{const v=Array.from({length:24},(_,i)=>{const f=Math.sqrt(BANDS[i]*BANDS[i+1]);return Math.max(...peaks.map(([p,g,w])=>g*Math.exp(-Math.pow(Math.log2(f/p)/w,2))));});const m=v.reduce((a,b)=>a+b,0)/24;return [d,v.map(x=>x-m)];}));
 function drawFill(){
  document.querySelectorAll('#fSvg .fl').forEach(t=>t.textContent=fsd);
  $('fSnd').innerHTML=SND.map(d=>`<button class="chip" data-fs="${d}" aria-pressed="${d===fsd}">${d}${REF[d]?' ✓':''}</button>`).join('');
  $('mTrW').style.visibility=fsd==='Р'?'visible':'hidden';
- if(!live)$('fMsg').textContent=(REF[fsd]||fsd==='Р')?'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.':'Алдымен логопед осы дыбыстың үлгісін жазады: «Үлгіні жазу» батырмасы.';
+ if(!live)$('fMsg').textContent=(REF[fsd]||fsd==='Р')?'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.':'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Қазір жуық үлгі қолданылады; дәлірек болуы үшін логопед өз үлгісін жазсын.';
 }
 function setLevel(v){
  const y=192-v*165,c=v>.8?'#3BA675':v>.45?'#F6C453':'#9C8AE8';
@@ -624,7 +632,7 @@ function startLive(){
   else{
    let target=0;
    if(loud){
-    const ref=REF[fsd];simV=ref?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),ref)-.35)/.55)):0;
+    const ref=REF[fsd],tpl=ref||(fsd!=='Р'&&DEF[fsd]);simV=tpl?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),tpl)-(ref?.35:.25))/(ref?.55:.5))):0;
     if(fsd==='Р'&&frameN%3===0)trillV=trill(t,lb,sr);
     target=fsd==='Р'?(ref?.4*simV+.6*trillV:trillV):simV;
    }else{simV*=.9;trillV*=.9;}
