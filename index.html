@@ -603,6 +603,24 @@ function profile(an,buf,sr){
  for(let j=0;j<24;j++){let s=0,n=0;for(let k=Math.ceil(BANDS[j]/bw);k*bw<BANDS[j+1];k++){s+=buf[k];n++;}v.push(n?s/n:-120);}
  const m=v.reduce((a,b)=>a+b,0)/24;return v.map(x=>x-m);
 }
+/* Дауыссыз дыбыстар: спектр белгілері бойынша 0..1 */
+const CONS='СШҺЛҢҒҚ';
+function consScore(d,a,fb,tb,sr){
+ a.getFloatFrequencyData(fb);a.getFloatTimeDomainData(tb);const bw=sr/a.fftSize;
+ let all=0,hi=0,sh=0,a5=0,l6=0,l15=0,mid=0,br=0;
+ for(let k=1;k<fb.length;k++){const f=k*bw;if(f<100||f>10000)continue;const m=Math.pow(10,fb[k]/20);all+=m;
+  if(f>4500)hi+=m;if(f>=2000&&f<5000)sh+=m;if(f>=300&&f<3500)br+=m;
+  if(f<=5000){a5+=m;if(f<600)l6+=m;if(f<1500)l15+=m;if(f>=600&&f<2500)mid+=m;}}
+ hi/=all||1;sh/=all||1;br/=all||1;l6/=a5||1;l15/=a5||1;mid/=a5||1;
+ const per=gAc(tb,sr),up=(x,p,q)=>Math.max(0,Math.min(1,(x-p)/(q-p))),dn=(x,p,q)=>1-up(x,p,q),voiced=up(per,.3,.55);
+ if(d==='С')return Math.min(up(hi,.28,.45),dn(l15,.2,.45),dn(per,.5,.7));
+ if(d==='Ш')return Math.min(up(sh,.28,.42),dn(l15,.3,.55),dn(hi,.5,.68),dn(per,.5,.7));
+ if(d==='Һ')return Math.min(dn(per,.45,.7),up(br,.3,.5),dn(hi,.4,.6));
+ if(d==='Л')return Math.min(voiced,up(l15,.5,.72),dn(hi,.15,.3));
+ if(d==='Ң')return Math.min(voiced,up(l6,.35,.58),dn(hi,.15,.3));
+ if(d==='Ғ')return Math.min(up(per,.15,.35),up(mid,.18,.34),dn(hi,.3,.5));
+ return Math.min(dn(per,.45,.7),up(mid,.25,.45));
+}
 const cosSim=(a,b)=>{let d=0,x=0,y=0;for(let i=0;i<a.length;i++){d+=a[i]*b[i];x+=a[i]*a[i];y+=b[i]*b[i];}return d/Math.sqrt(x*y||1);};
 function rmsDb(an,tb){an.getFloatTimeDomainData(tb);let s=0;for(const v of tb)s+=v*v;return 10*Math.log10(s/tb.length+1e-12);}
 function trill(an,tb,sr){
@@ -632,12 +650,12 @@ function startLive(){
   else{
    let target=0;
    if(loud){
-    const ref=REF[fsd],tpl=ref||(fsd!=='Р'&&DEF[fsd]);simV=tpl?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),tpl)-(ref?.35:.25))/(ref?.55:.5))):0;
+    const ref=REF[fsd],tpl=ref||(fsd!=='Р'&&DEF[fsd]);simV=(!ref&&CONS.includes(fsd))?consScore(fsd,a,fb,tb,sr):tpl?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),tpl)-(ref?.35:.25))/(ref?.55:.5))):0;
     if(fsd==='Р'&&frameN%3===0)trillV=trill(t,lb,sr);
-    target=fsd==='Р'?(ref?.4*simV+.6*trillV:trillV):simV;
+    target=fsd==='Р'?Math.min(1,(ref?.4*simV+.6*trillV:trillV)*1.5):Math.min(1,simV*1.15);
    }else{simV*=.9;trillV*=.9;}
-   fLv+=(target-fLv)*(target>fLv?.06:.03);
-   if(fLv>.85){holdT+=1;if(holdT===36)win();}else holdT=0;
+   if(fsd==='Қ'&&!REF[fsd]){const n=performance.now(),db=rmsDb(a,tb);live.lo=Math.min(live.lo??db,db);if(db>-48&&db-live.lo>7&&n-(live.kt||0)>160){fLv=Math.min(1,fLv+.26);live.kt=n;live.lo=db;}else{fLv=Math.max(0,fLv-.0008);if(db>live.lo+7)live.lo=db-7;}}else fLv+=(target-fLv)*(target>fLv?.06:.03);
+   if(fLv>.8){holdT+=1;if(holdT===20)win();}else holdT=0;
   }
   setLevel(fLv);$('mSim').style.width=(simV*100)+'%';$('mTr').style.width=(trillV*100)+'%';
   requestAnimationFrame(loop);};
@@ -685,7 +703,7 @@ function gAc(buf,sr){let best=0;const n=1024,lo=Math.floor(sr/350),hi=Math.floor
 function gSense(g,now){
  const {c,a,t,fb,tb,lb}=gLive,sr=c.sampleRate,S=gS,db=rmsDb(a,tb);
  if(now<S.cal){S.sum+=db;S.n++;S.prev=db;S.st=3;a.getFloatFrequencyData(fb);if(!S.am)S.am=new Float32Array(fb.length);for(let k=0;k<fb.length;k++)S.am[k]+=Math.pow(10,fb[k]/20);return;}
- if(S.n){S.amb=S.sum/S.n;S.thr=Math.max(-50,S.amb+18);for(let k=0;k<S.am.length;k++)S.am[k]/=S.n;S.n=0;$('gMsg').textContent=g.h;}
+ if(S.n){S.amb=S.sum/S.n;S.thr=Math.max(-55,S.amb+11);for(let k=0;k<S.am.length;k++)S.am[k]/=S.n;S.n=0;$('gMsg').textContent=g.h;}
  const dt=Math.min(100,now-(S.lt||now)),k16=dt/16.7;S.lt=now;
  const loud=db>S.thr;let add=0,right=0,cen=0,hr=0,lr=0;
  if(loud){a.getFloatFrequencyData(fb);const bw=sr/a.fftSize;let s=0,n=0,hi=0,mid=0,s5=0,n5=0,lo7=0,lo15=0;
@@ -694,13 +712,13 @@ function gSense(g,now){
  const onset=db>S.thr+3&&db-S.prev>9&&now-S.last>110;
  if(onset){S.last=now;S.pend={t:now,pk:db,cen};}
  let tapOk=false;
- if(S.pend&&now-S.pend.t>=130){const p=S.pend;S.pend=null;if(db<p.pk-12)tapOk=true,S.pc=p.cen;}
- if(g.m==='click'&&tapOk&&S.pc>1000){add=8;right=1;}
- if(g.m==='peck'&&tapOk){const gap=now-S.lastTap;S.streak=(gap>90&&gap<340)?S.streak+1:1;S.lastTap=now;if(S.streak>=3){add=4;right=1;}}
- if(g.m==='trill'){if(loud&&now-(S.trT||0)>50){S.trT=now;S.tr=trill(t,lb,sr);}if(!loud)S.tr=0;if(loud&&S.tr>.4&&S.l15>.5)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>80){add=S.tr*.5*k16;right=1;}}
- if(g.m==='hiss'){if(loud&&hr>.75&&S.md<.15&&cen>5000)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>170){add=.4*k16;right=1;}}
- if(g.m==='hum'){if(loud&&lr>.7&&S.cen5<650&&gAc(tb,sr)>.6)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>230){add=.4*k16;right=1;}}
- S.sus=Math.min(S.sus,{trill:130,hiss:220,hum:280}[g.m]||0);
+ if(S.pend&&now-S.pend.t>=130){const p=S.pend;S.pend=null;if(db<p.pk-8)tapOk=true,S.pc=p.cen;}
+ if(g.m==='click'&&tapOk&&S.pc>800){add=9;right=1;}
+ if(g.m==='peck'){S.lo=Math.min(S.lo??db,db);if(loud&&db-S.lo>5&&now-S.lastTap>80){const gap=now-S.lastTap;S.streak=gap<700?S.streak+1:1;S.lastTap=now;S.lo=db;if(S.streak>=2){add=5;right=1;}}else if(db>S.lo+5)S.lo=db-5;}
+ if(g.m==='trill'){if(loud&&now-(S.trT||0)>50){S.trT=now;S.tr=trill(t,lb,sr);}if(!loud)S.tr=0;if(loud&&S.tr>.22&&S.l15>.4)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>60){add=Math.max(.35,S.tr*.7)*k16;right=1;}}
+ if(g.m==='hiss'){if(loud&&hr>.6&&S.md<.24&&cen>4400)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>170){add=.4*k16;right=1;}}
+ if(g.m==='hum'){if(loud&&lr>.6&&S.cen5<780&&gAc(tb,sr)>.5)S.sus+=dt;else S.sus=Math.max(0,S.sus-2*dt);if(S.sus>160){add=.45*k16;right=1;}}
+ S.sus=Math.min(S.sus,{trill:110,hiss:220,hum:210}[g.m]||0);
  if(g.m!=='trill'&&g.m!=='hiss'&&g.m!=='hum'||!loud)S.tr*=.9;
  S.prev=db;
  if(right)S.stT=now+350;
@@ -817,7 +835,7 @@ $('gGo').onclick=gStart;
 $('gSel').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===gSel)return;gStop();gSel=b.dataset.g;gS=gNew();gDraw();};
 addEventListener('resize',()=>{if(!gLive)gRender();});
 gDraw();
-window.__emu={gBegin,gStop,gGet(){return [gP[gSel],gS.st,+gS.thr.toFixed(0),+(gS.cen5||0).toFixed(0)]},gSet(v,id){if(id)gSel=id;gP[gSel]=v;gDraw()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
+window.__emu={consScore,gBegin,gStop,gGet(){return [gP[gSel],gS.st,+gS.thr.toFixed(0),+(gS.cen5||0).toFixed(0)]},gSet(v,id){if(id)gSel=id;gP[gSel]=v;gDraw()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
 
 let io=null;
 if(!calm&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{threshold:.08});
