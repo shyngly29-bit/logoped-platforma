@@ -125,6 +125,24 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 #fSvg.done .fl[stroke]{stroke:var(--green);stroke-width:6}
 .yay2{position:absolute;bottom:14px;background:var(--green);color:#fff;font:700 22px var(--fh);border-radius:999px;padding:8px 20px}
 .agame{margin-top:20px}
+.apiano{margin-top:20px}
+.pcv{display:block;width:100%;height:300px;border-radius:18px 18px 0 0;background:#15132e;touch-action:manipulation}
+.pkeys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:-12px}
+.pkeys button{border:0;border-bottom:7px solid var(--c);border-radius:0 0 14px 14px;background:#fff;color:var(--ink);height:110px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 0 8px;box-shadow:var(--sh);touch-action:none;user-select:none;-webkit-user-select:none}
+.pkeys b{font:700 clamp(20px,3.4vw,30px) var(--fh)}.pkeys span{font:800 clamp(11px,1.8vw,15px) var(--fb);color:var(--mute)}
+.pkeys button.down{background:var(--c);transform:translateY(4px)}.pkeys button.down span{color:var(--ink)}
+.pkeys button.next{box-shadow:0 0 0 4px var(--c),var(--sh)}
+body.present .pcv{height:min(46vh,420px)}
+.atank{margin-top:20px}
+.tcv{display:block;width:100%;height:360px;border-radius:18px;background:#cfe8b4;touch-action:manipulation}
+.tpad{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.tpad button{border:0;border-radius:18px;background:var(--white);color:var(--ink);box-shadow:var(--sh);font:800 26px var(--fb);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tpad button.down{background:var(--lav);transform:scale(.94)}
+.tarrows{display:grid;grid-template-columns:repeat(3,64px);grid-auto-rows:58px;gap:6px}
+.tarrows [data-d="0"]{grid-column:2;grid-row:1}.tarrows [data-d="3"]{grid-column:1;grid-row:2}.tarrows [data-d="2"]{grid-column:2;grid-row:2}.tarrows [data-d="1"]{grid-column:3;grid-row:2}
+.tpad .tfire{width:110px;height:110px;border-radius:50%;background:var(--coral);color:#fff;font-size:20px;flex:none}
+.tpad .tfire.down{background:#d94f48}
+body.present .tcv{height:min(56vh,520px)}
 .gcv{display:block;width:100%;height:250px;border-radius:18px;margin:12px 0;background:#cfe}
 @media(max-width:860px){.gcv{height:210px}}
 .meters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -309,6 +327,26 @@ body.present .gcv{height:min(46vh,420px)}
     <div class="meters" style="grid-template-columns:1fr"><div><span id="gLbl"></span><i><b id="gBar"></b></i></div></div>
     <p class="small" id="gMsg"></p>
     <div class="row"><button class="btn fill" id="gGo">Бастау</button></div>
+  </div>
+  <div class="cardx apiano" id="aPiano">
+    <div class="ttl"><h2>Пианино — саусақ моторикасы</h2><span class="pill">Жұлдыз: <b id="pStars">0</b></span></div>
+    <div class="stage" id="pSongs"></div>
+    <div class="stage" id="pModes"></div>
+    <div><canvas id="pCv" class="pcv" aria-label="Түсіп келе жатқан ноталар"></canvas></div>
+    <div class="pkeys" id="pKeys"></div>
+    <p class="small" id="pMsg" aria-live="polite"></p>
+    <div class="row"><button class="btn fill big" id="pGo">Бастау</button></div>
+  </div>
+  <div class="cardx atank" id="aTank">
+    <div class="ttl"><h2>Танк — қос қол моторикасы</h2><span class="pill">Жұлдыз: <b id="tkStars">0</b></span></div>
+    <div class="stage" id="tkModes"></div>
+    <canvas id="tkCv" class="tcv" aria-label="Танк ойыны"></canvas>
+    <div class="tpad">
+      <div class="tarrows" id="tkArrows"><button type="button" data-d="0" aria-label="Жоғары">▲</button><button type="button" data-d="3" aria-label="Солға">◀</button><button type="button" data-d="2" aria-label="Төмен">▼</button><button type="button" data-d="1" aria-label="Оңға">▶</button></div>
+      <button type="button" class="tfire" id="tkFire">АТУ</button>
+    </div>
+    <p class="small" id="tkMsg" aria-live="polite"></p>
+    <div class="row"><button class="btn fill big" id="tkGo">Бастау</button></div>
   </div>
   <details class="pro" id="proCmp"><summary>Логопедке: үлгі мен баланы салыстыру</summary>
   <h2 class="sh">Үлгі мен баланы салыстыру</h2>
@@ -823,6 +861,7 @@ function gDraw(){
 function gLoop(){if(!gLive)return;gSense(GM.find(q=>q.id===gSel),performance.now());gRender();requestAnimationFrame(gLoop);}
 async function gStart(){
  if(gLive){gStop();return;}
+ pStop();tkStop();
  try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
   gBegin(makeChain(ac().createMediaStreamSource(s)),s);}
  catch(e){$('gMsg').textContent='Микрофон ашылмады. Браузерде микрофонға рұқсат беріңіз.';}
@@ -832,17 +871,175 @@ function gBegin(ch,s){
 }
 function gStop(){if(!gLive)return;gLive.stream.getTracks().forEach(t=>t.stop());gLive=null;gS=gNew();gP[gSel]=0;gWin=0;$('gGo').textContent='Бастау';gDraw();}
 $('gGo').onclick=gStart;
+$('bLive').addEventListener('click',()=>{pStop();tkStop();});
 $('gSel').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.dataset.g===gSel)return;gStop();gSel=b.dataset.g;gS=gNew();gDraw();};
 addEventListener('resize',()=>{if(!gLive)gRender();});
 gDraw();
 window.__emu={consScore,gBegin,gStop,gGet(){return [gP[gSel],gS.st,+gS.thr.toFixed(0),+(gS.cen5||0).toFixed(0)]},gSet(v,id){if(id)gSel=id;gP[gSel]=v;gDraw()},makeChain,trill,profile,cosSim,ac,startLive,set live(v){live=v},get level(){return fLv},REF};
+
+/* Пианино: саусақ моторикасы. Ноталар жоғарыдан түседі, пернені басса — әуен шығады */
+const PK=[['KeyA','A','До',261.63,'#F26B63'],['KeyS','S','Ре',293.66,'#F59A4A'],['KeyD','D','Ми',329.63,'#F6C453'],['KeyF','F','Фа',349.23,'#3BA675'],['KeyJ','J','Соль',392,'#4FB3D9'],['KeyK','K','Ля',440,'#5B7BE0'],['KeyL','L','Си',493.88,'#9B6FE0']];
+/* нота: [перне 0..6, ұзақтығы] */
+const PS=[
+ {id:'scale',n:'🪜 Баспалдақ',q:'0 1 2 3 4 5 6 6 5 4 3 2 1 0:2'},
+ {id:'star',n:'⭐ Жұлдызша',q:'0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2 4 4 3 3 2 2 1:2 4 4 3 3 2 2 1:2 0 0 4 4 5 5 4:2 3 3 2 2 1 1 0:2'},
+ {id:'lamb',n:'🐑 Қозықан',q:'2 1 0 1 2 2 2:2 1 1 1:2 2 4 4:2 2 1 0 1 2 2 2 2 1 1 2 1 0:2'},
+ {id:'joy',n:'🎉 Қуаныш әні',q:'2 2 3 4 4 3 2 1 0 0 1 2 2:1.5 1:.5 1:2 2 2 3 4 4 3 2 1 0 0 1 2 1:1.5 0:.5 0:2'}];
+const PM=[{id:'wait',n:'🐢 Жеңіл — нота күтеді',beat:.75},{id:'flow',n:'🐇 Жылдам — үлгеріп бас',beat:.6}];
+let pSong='scale',pMode='wait',pRun=null,pStars=0,pFx=[];
+const pCv=$('pCv'),pX=pCv.getContext('2d'),P_FALL=2.4;
+function pTone(i){const a=ac(),t=a.currentTime,out=a.createGain();
+ out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(.35,t+.012);out.gain.exponentialRampToValueAtTime(.0001,t+1.1);out.connect(a.destination);
+ [[1,'triangle',1],[2,'sine',.25],[3,'sine',.08]].forEach(([m,type,v])=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=PK[i][3]*m;g.gain.value=v;o.connect(g);g.connect(out);o.start(t);o.stop(t+1.15);});
+}
+function pMark(){const n=pRun&&pMode==='wait'?pRun.notes[pRun.i]:null;[...$('pKeys').children].forEach((b,i)=>b.classList.toggle('next',!!n&&n.k===i));}
+function pDraw(){
+ const r=Math.min(2,window.devicePixelRatio||1),W=pCv.clientWidth,H=pCv.clientHeight;if(!W)return;
+ if(pCv.width!==Math.round(W*r)||pCv.height!==Math.round(H*r)){pCv.width=Math.round(W*r);pCv.height=Math.round(H*r);}
+ const x=pX,gap=4,w=(W-gap*6)/7,line=H-46;x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);
+ PK.forEach((k,i)=>{x.fillStyle=i%2?'#1d1a3d':'#221f47';x.fillRect(i*(w+gap),0,w,H);});
+ x.fillStyle='rgba(255,255,255,.16)';x.fillRect(0,line-19,W,38);
+ if(pRun)for(let j=pRun.i;j<pRun.notes.length;j++){const n=pRun.notes[j],y=line-(n.at-pRun.t)/P_FALL*line;if(y<-30)break;
+  x.fillStyle=PK[n.k][4];gRR(x,n.k*(w+gap)+3,y-19,w-6,38,12);x.fill();
+  x.fillStyle='#15132e';x.font='800 20px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(PK[n.k][1],n.k*(w+gap)+w/2,y+1);}
+ pFx=pFx.filter(f=>f.life>0);pFx.forEach(f=>{x.globalAlpha=Math.max(0,f.life);x.strokeStyle=PK[f.k][4];x.lineWidth=4;x.beginPath();x.arc(f.k*(w+gap)+w/2,line,14+(1-f.life)*34,0,7);x.stroke();f.life-=.05;});x.globalAlpha=1;
+}
+function pLoop(now){
+ const R=pRun;
+ if(R){const dt=Math.min(.05,Math.max(0,(now-R.prev)/1000));R.prev=now;R.t+=dt;
+  const n=R.notes[R.i];
+  if(n&&pMode==='wait')R.t=Math.min(R.t,n.at);
+  if(n&&pMode==='flow'&&R.t>n.at+.35){R.i++;R.miss++;$('pMsg').textContent='Өтіп кетті! Келесісін ұста.';}
+  if(R.i>=R.notes.length)pFinish();
+ }
+ pDraw();
+ if(pRun||pFx.length)requestAnimationFrame(pLoop);
+}
+function pPress(i){
+ pTone(i);const b=$('pKeys').children[i];b.classList.add('down');setTimeout(()=>b.classList.remove('down'),160);
+ const R=pRun;
+ if(R){const n=R.notes[R.i];
+  if(n&&n.at-R.t<.4){
+   if(n.k===i){R.i++;R.hit++;pFx.push({k:i,life:1});$('pMsg').textContent='Жарайсың! '+R.hit+' / '+R.notes.length;if(R.i>=R.notes.length)pFinish();else pMark();}
+   else{R.wrong++;$('pMsg').textContent='«'+PK[n.k][1]+'» пернесін бас.';}
+  }
+ }else{pFx.push({k:i,life:1});if(pFx.length===1)requestAnimationFrame(pLoop);}
+}
+function pFinish(){
+ const R=pRun,total=R.notes.length,good=R.hit/total>=.7&&R.wrong<=total/2;pRun=null;if(good)$('pStars').textContent=++pStars;
+ $('pGo').textContent='Қайта ойнау';$('pMsg').textContent=(good?'🌟 Керемет! Әуен шықты: ':'Тағы бір рет көрейік: ')+R.hit+' / '+total+' нота'+(R.wrong?', қате басу: '+R.wrong:'')+'.';pMark();pDraw();
+}
+function pHint(){return 'Нота сызыққа келгенде сол түсті пернені бас: A S D F — сол қол, J K L — оң қол. Телефонда пернені саусақпен түрт.';}
+function pStop(){pRun=null;pFx=[];$('pGo').textContent='Бастау';$('pMsg').textContent=pHint();pMark();pDraw();}
+function pStart(){
+ if(pRun){pStop();return;}
+ stopLive();gStop();tkStop();ac();
+ const beat=PM.find(m=>m.id===pMode).beat;let at=P_FALL;
+ const notes=PS.find(q=>q.id===pSong).q.split(' ').map(t=>{const [k,d]=t.split(':'),n={k:+k,at};at+=beat*(+d||1);return n;});
+ pRun={notes,i:0,t:0,hit:0,miss:0,wrong:0,prev:performance.now()};pFx=[];
+ $('pGo').textContent='Тоқтату';$('pMsg').textContent='Дайындал…';pMark();requestAnimationFrame(pLoop);
+}
+function pChips(){
+ $('pSongs').innerHTML=PS.map(q=>`<button class="chip" data-s="${q.id}" aria-pressed="${q.id===pSong}">${q.n}</button>`).join('');
+ $('pModes').innerHTML=PM.map(m=>`<button class="chip" data-m="${m.id}" aria-pressed="${m.id===pMode}">${m.n}</button>`).join('');
+}
+$('pKeys').innerHTML=PK.map((k,i)=>`<button type="button" data-k="${i}" style="--c:${k[4]}" aria-label="${k[2]}, ${k[1]} пернесі"><b>${k[1]}</b><span>${k[2]}</span></button>`).join('');
+$('pKeys').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-k]');if(b){e.preventDefault();pPress(+b.dataset.k);}});
+$('pKeys').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b&&e.detail===0)pPress(+b.dataset.k);});
+$('pSongs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;pSong=b.dataset.s;pStop();pChips();};
+$('pModes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;pMode=b.dataset.m;pStop();pChips();};
+$('pGo').onclick=()=>{$('pGo').blur();pStart();};
+addEventListener('keydown',e=>{
+ const i=PK.findIndex(k=>k[0]===e.code);
+ if(i<0||e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('v-see').hidden||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ e.preventDefault();pPress(i);
+});
+addEventListener('resize',()=>{if(!pRun)pDraw();});
+pChips();pStop();
+
+/* Танк: бір қол — бағыт, екінші қол — ату. Шарларды жару, ұтылу жоқ */
+const TK_M=[{id:'still',n:'🐢 Шарлар тұрады',v:0},{id:'move',n:'🐇 Шарлар қозғалады',v:55}];
+const TK_KEY={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3},TK_DIR=[[0,-1],[1,0],[0,1],[-1,0]],TK_GOAL=10;
+const tkCv=$('tkCv'),tkX=tkCv.getContext('2d');
+let tkMode='still',tkRun=null,tkStars=0;
+const tkNew=()=>({x:(tkCv.clientWidth||600)/2,y:(tkCv.clientHeight||360)-40,d:0,held:[],shots:[],balls:[],bits:[],score:0,cool:0,prev:performance.now()});
+function tkSound(f0,f1,dur,type){const a=ac(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.setValueAtTime(.2,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur);}
+function tkBall(R){
+ const W=tkCv.clientWidth,H=tkCv.clientHeight,m=34,v=TK_M.find(q=>q.id===tkMode).v;let x,y,i=0;
+ do{x=m+Math.random()*(W-2*m);y=m+Math.random()*(H-2*m);}while(++i<40&&(Math.hypot(x-R.x,y-R.y)<120||R.balls.some(b=>Math.hypot(x-b.x,y-b.y)<60)));
+ const a=Math.random()*7;R.balls.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col:['#F26B63','#F6C453','#5B7BE0','#9B6FE0','#F59A4A'][Math.floor(Math.random()*5)]});
+}
+function tkShoot(){
+ const R=tkRun;if(!R||R.cool>0)return;const [dx,dy]=TK_DIR[R.d];R.cool=.3;
+ R.shots.push({x:R.x+dx*30,y:R.y+dy*30,dx,dy});tkSound(220,60,.18,'square');
+}
+function tkStep(R,dt){
+ const W=tkCv.clientWidth,H=tkCv.clientHeight,fit=(v,max)=>Math.max(26,Math.min(max-26,v));
+ R.cool-=dt;
+ if(R.held.length){R.d=R.held[R.held.length-1];R.x+=TK_DIR[R.d][0]*150*dt;R.y+=TK_DIR[R.d][1]*150*dt;}
+ R.x=fit(R.x,W);R.y=fit(R.y,H);
+ R.balls.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.x<24||b.x>W-24){b.vx*=-1;b.x=Math.max(24,Math.min(W-24,b.x));}if(b.y<24||b.y>H-24){b.vy*=-1;b.y=Math.max(24,Math.min(H-24,b.y));}});
+ R.shots=R.shots.filter(q=>{q.x+=q.dx*420*dt;q.y+=q.dy*420*dt;
+  const i=R.balls.findIndex(b=>Math.hypot(b.x-q.x,b.y-q.y)<30);
+  if(i<0)return q.x>0&&q.x<W&&q.y>0&&q.y<H;
+  const b=R.balls.splice(i,1)[0];R.score++;tkSound(500,1100,.16,'triangle');
+  for(let k=0;k<14;k++)R.bits.push({x:b.x,y:b.y,vx:Math.cos(k*.45)*(60+Math.random()*90),vy:Math.sin(k*.45)*(60+Math.random()*90),life:1,col:b.col});
+  $('tkMsg').textContent='Тиді! '+R.score+' / '+TK_GOAL;
+  if(R.score+R.balls.length<TK_GOAL)tkBall(R);
+  return false;});
+ R.bits=R.bits.filter(c=>{c.x+=c.vx*dt;c.y+=c.vy*dt;c.life-=dt*1.8;return c.life>0;});
+}
+function tkDraw(){
+ const r=Math.min(2,window.devicePixelRatio||1),W=tkCv.clientWidth,H=tkCv.clientHeight;if(!W)return;
+ if(tkCv.width!==Math.round(W*r)||tkCv.height!==Math.round(H*r)){tkCv.width=Math.round(W*r);tkCv.height=Math.round(H*r);}
+ const x=tkX,R=tkRun||tkNew();x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,W,H);
+ x.fillStyle='#bedd9f';for(let i=0;i<W;i+=48)for(let j=(i/48%2)*48;j<H;j+=96)x.fillRect(i,j,48,48);
+ R.balls.forEach(b=>{x.fillStyle=b.col;x.beginPath();x.ellipse(b.x,b.y,19,23,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(b.x-7,b.y-9,5,7,.5,0,7);x.fill();x.strokeStyle='#25234F';x.lineWidth=1.5;x.beginPath();x.moveTo(b.x,b.y+23);x.quadraticCurveTo(b.x+7,b.y+30,b.x,b.y+37);x.stroke();});
+ x.fillStyle='#25234F';R.shots.forEach(q=>{x.beginPath();x.arc(q.x,q.y,6,0,7);x.fill();});
+ x.save();x.translate(R.x,R.y);x.rotate(R.d*Math.PI/2);
+ x.fillStyle='#2f4a2c';gRR(x,-24,-23,12,46,4);x.fill();gRR(x,12,-23,12,46,4);x.fill();
+ x.fillStyle='#3BA675';gRR(x,-15,-19,30,38,7);x.fill();
+ x.fillStyle='#25624a';x.fillRect(-4,-34,8,30);x.beginPath();x.arc(0,2,11,0,7);x.fill();x.restore();
+ R.bits.forEach(c=>{x.globalAlpha=Math.max(0,c.life);x.fillStyle=c.col;x.beginPath();x.arc(c.x,c.y,4,0,7);x.fill();});x.globalAlpha=1;
+}
+function tkLoop(now){
+ const R=tkRun;if(!R)return;const dt=Math.min(.05,Math.max(0,(now-R.prev)/1000));R.prev=now;tkStep(R,dt);
+ if(R.score>=TK_GOAL&&!R.bits.length){tkRun=null;$('tkStars').textContent=++tkStars;$('tkGo').textContent='Қайта ойнау';$('tkMsg').textContent='🌟 Керемет! Барлық '+TK_GOAL+' шар жарылды.';tkDraw();return;}
+ tkDraw();requestAnimationFrame(tkLoop);
+}
+function tkStop(){tkRun=null;$('tkGo').textContent='Бастау';$('tkMsg').textContent='Бір қолмен бағыт пернелерін (← ↑ → ↓), екінші қолмен бос орынды (пробел) басып, '+TK_GOAL+' шарды жар. Телефонда экрандағы батырмаларды бас.';tkDraw();}
+function tkStart(){
+ if(tkRun){tkStop();return;}
+ stopLive();gStop();pStop();ac();
+ tkRun=tkNew();for(let i=0;i<3;i++)tkBall(tkRun);
+ $('tkGo').textContent='Тоқтату';$('tkMsg').textContent='Шарды көздеп, ат!';requestAnimationFrame(tkLoop);
+}
+const tkHold=(d,on)=>{if(!tkRun)return;tkRun.held=tkRun.held.filter(v=>v!==d);if(on)tkRun.held.push(d);};
+function tkChips(){$('tkModes').innerHTML=TK_M.map(m=>`<button class="chip" data-m="${m.id}" aria-pressed="${m.id===tkMode}">${m.n}</button>`).join('');}
+$('tkModes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;tkMode=b.dataset.m;tkStop();tkChips();};
+$('tkGo').onclick=()=>{$('tkGo').blur();tkStart();if(tkRun)tkCv.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});};
+$('tkArrows').querySelectorAll('button').forEach(b=>{const d=+b.dataset.d,up=()=>{b.classList.remove('down');tkHold(d,false);};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('down');b.setPointerCapture(e.pointerId);tkHold(d,true);});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>b.addEventListener(n,up));});
+$('tkFire').addEventListener('pointerdown',e=>{e.preventDefault();$('tkFire').classList.add('down');tkShoot();});
+['pointerup','pointercancel','pointerleave'].forEach(n=>$('tkFire').addEventListener(n,()=>$('tkFire').classList.remove('down')));
+$('tkFire').addEventListener('click',e=>{if(e.detail===0)tkShoot();});
+addEventListener('keydown',e=>{
+ if(!tkRun||e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)tkShoot();}
+ else if(e.code in TK_KEY){e.preventDefault();if(!e.repeat)tkHold(TK_KEY[e.code],true);}
+});
+addEventListener('keyup',e=>{if(e.code in TK_KEY)tkHold(TK_KEY[e.code],false);});
+addEventListener('blur',()=>{if(tkRun)tkRun.held=[];});
+addEventListener('resize',()=>{if(!tkRun)tkDraw();});
+tkChips();tkStop();
 
 let io=null;
 if(!calm&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{threshold:.08});
 const reveal=()=>{if(!io)return;document.querySelectorAll('section:not([hidden]) .rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top>innerHeight*.92){el.classList.add('pre');io.observe(el);}});};
 
 const views={lesson:drawLesson,see:()=>{},kz:()=>{},log:drawLog,how:()=>{}};
-function show(v){if(v!=='see'){stopLive();gStop();}Object.keys(views).forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});views[v]();reveal();}
+function show(v){if(v!=='see'){stopLive();gStop();pStop();tkStop();}Object.keys(views).forEach(k=>{$('v-'+k).hidden=k!==v;$('t-'+k).setAttribute('aria-selected',k===v)});views[v]();reveal();if(v==='see'){pDraw();tkDraw();}}
 Object.keys(views).forEach(k=>$('t-'+k).onclick=()=>{show(k);try{history.replaceState(null,'','#'+k)}catch(e){}});
 const Q=new URLSearchParams(location.search);
 if(Q.has('demo')&&!P.length){P=JSON.parse(JSON.stringify(SEED));stage=P[0].st;}
