@@ -124,6 +124,7 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 #fSvg{width:min(100%,300px);height:auto;display:block}
 #fSvg.done .fl[stroke]{stroke:var(--green);stroke-width:6}
 .yay2{position:absolute;bottom:14px;background:var(--green);color:#fff;font:700 22px var(--fh);border-radius:999px;padding:8px 20px}
+.sgrp{flex:0 0 100%;font:800 14px var(--fb);color:var(--mute)}
 .agame{margin-top:20px}
 .apiano{margin-top:20px}
 .pcv{display:block;width:100%;height:300px;border-radius:18px 18px 0 0;background:#15132e;touch-action:manipulation}
@@ -422,6 +423,12 @@ body.present .gcv{height:min(46vh,420px)}
 <script>
 {
 const B={
+ 'А':{y:['а','ба','ма','ал','ат','ар'],w:['ата','ана','алма','ай','ат','бала','қар','тас'],s:['Ата алма әкелді.','Ай жарық.','Бала тас атты.'],j:'Ақ ата, ақ ана, алма алып кел.'},
+ 'Ә':{y:['ә','бә','дә','әл','әр','сә'],w:['әже','әке','әтеш','дәптер','сәбіз','ләйлек','кәмпит','шәй'],s:['Әже шәй құйды.','Әке дәптер алды.','Әтеш шақырды.'],j:'Әли, әжеңе әдемі әтеш әпер.'},
+ 'О':{y:['о','бо','то','ол','он','ор'],w:['от','орман','қол','қоян','доп','тон','отын','шот'],s:['Орман қалың.','Бала доп ойнады.','Қоян орманда жүр.'],j:'Он қоян ойнады, орманда тойлады.'},
+ 'Ы':{y:['ы','бы','ты','ық','ыс','ыр'],w:['ыдыс','ыстық','сыр','қыс','қыз','тырна','жылан','ырыс'],s:['Қыз ыдыс жуды.','Қыс суық.','Тырна ұшып келді.'],j:'Тырна, тырна, тырау тырна, ұшып келдің қырдан ба?'},
+ 'І':{y:['і','бі','ті','ім','іс','ір'],w:['іні','ірімшік','тіл','бір','жіп','кірпі','сіңлі','піл'],s:['Інім піл көрді.','Кірпі інге кірді.','Сіңлім жіп есті.'],j:'Бір кірпі, бір піл бірге жүрді.'},
+ 'Е':{y:['е','бе','те','ер','ет','ес'],w:['ет','есік','елік','көше','кесе','теңге','ешкі','кеме'],s:['Есік ашық.','Кесе таза.','Ешкі шөп жеді.'],j:'Ешкі, ешкі, ешкі кел, ерте тұрып есік аш.'},
  'Р':{w:['рақмет','раушан','арыстан','қарындаш','торғай','сары','дәптер','бөрік'],s:['Арман раушан әкелді.','Торғай ағашта отыр.','Қарындаш сары.'],j:'Ара, ара, ара бар, арада бал бар.'},
  'Ш':{w:['шар','шана','шырша','ешкі','қошақан','шелек','қамшы','тышқан'],s:['Шырша жасыл.','Тышқан ініне кірді.','Ешкі шөп жеді.'],j:'Шаш-шаш-шаш, шашым ұзын, шашым қара.'},
  'С':{w:['сабақ','сағат','аспан','қасық','кесе','сәбіз','тас','сиыр'],s:['Сәбіз дәмді.','Аспан ашық.','Сағат соқты.'],j:'Сұр сауысқан сабақ сұрайды.'},
@@ -445,6 +452,12 @@ const K=[
 ];
 // articulation: tongue tip, middle control, back; lips; contact; air; extras
 const A={
+ 'А':{t:[38,90],m:[70,94],k:[100,88],lip:0,air:'none',ch:['Ауыз кең ашылады','Тіл төмен, жайлы жатады','Ерін дөңгеленбейді']},
+ 'Ә':{t:[36,88],m:[60,82],k:[100,90],lip:-1,air:'none',ch:['Ауыз кең ашылады','Тіл алға жылжиды','Ерін сәл керіледі']},
+ 'О':{t:[40,88],m:[82,80],k:[104,72],lip:2,air:'none',ch:['Ерін дөңгелек','Тіл артқа тартылады','Ауыз орташа ашық']},
+ 'Ы':{t:[38,86],m:[76,74],k:[102,72],lip:0,air:'none',ch:['Ауыз сәл ашық','Тіл артқа, орташа көтеріледі','Ерін босаң']},
+ 'І':{t:[37,81],m:[58,66],k:[100,82],lip:-1,air:'none',ch:['Ауыз сәл ашық','Тіл алға, жоғары','Қысқа, жіңішке айтылады']},
+ 'Е':{t:[37,82],m:[58,68],k:[100,84],lip:-1,air:'none',ch:['Тіл алға, орташа көтеріледі','Ерін сәл керіледі','Тіл ұшы төменгі тіс артында']},
  'Р':{t:[46,57],m:[70,74],k:[100,80],lip:0,c:[46,56],air:'mouth',vib:1,ch:['Тіл ұшы жоғары, қызыл иекте','Тіл ұшы дірілдейді','Ауыз сәл ашық']},
  'Л':{t:[37,61],m:[66,86],k:[100,84],lip:0,c:[38,60],air:'side',ch:['Тіл ұшы үстіңгі тіске тиеді','Ауа тілдің екі жағынан шығады','Ерін босаң']},
  'С':{t:[36,79],m:[58,64],k:[100,80],lip:-1,air:'mouth',ch:['Тіл ұшы төменгі тіс артында','Тілдің ортасында науа','Ерін сәл күлімдейді']},
@@ -622,15 +635,21 @@ const BANDS=Array.from({length:25},(_,i)=>150*Math.pow(8000/150,i/24));
 const DEF=Object.fromEntries(Object.entries({
  'Ш':[[3000,30,.6],[5000,18,.5]],'С':[[6500,32,.5]],'Һ':[[900,18,1],[2200,16,1]],
  'Л':[[300,34,.6],[1100,20,.4],[2800,12,.35]],'Ң':[[250,38,.6],[1200,10,.5],[2400,16,.35]],
- 'Қ':[[500,20,.6],[1300,28,.6]],'Ғ':[[250,30,.5],[1100,24,.7]],
- 'Ү':[[300,36,.5],[1700,24,.35],[2500,18,.35]],'Ұ':[[350,36,.5],[800,28,.4],[2500,10,.35]],
- 'Ө':[[450,36,.5],[1450,26,.35],[2500,16,.35]]
+ 'Қ':[[500,20,.6],[1300,28,.6]],'Ғ':[[250,30,.5],[1100,24,.7]]
 }).map(([d,peaks])=>{const v=Array.from({length:24},(_,i)=>{const f=Math.sqrt(BANDS[i]*BANDS[i+1]);return Math.max(...peaks.map(([p,g,w])=>g*Math.exp(-Math.pow(Math.log2(f/p)/w,2))));});const m=v.reduce((a,b)=>a+b,0)/24;return [d,v.map(x=>x-m)];}));
+/* Дауысты дыбыстардың жуық үлгісі: дауыс көзі (жиілік өскен сайын әлсірейді) + үш резонанс F1, F2, F3 */
+const VF={'А':[750,1250,2600],'Ә':[700,1700,2600],'О':[500,900,2600],'Ө':[450,1450,2500],'Ұ':[350,800,2500],'Ү':[300,1700,2500],'Ы':[450,1400,2500],'І':[350,2000,2800],'Е':[450,2200,2900]};
+for(const [d,fm] of Object.entries(VF)){
+ const v=Array.from({length:24},(_,i)=>{const f=Math.sqrt(BANDS[i]*BANDS[i+1]);return fm.reduce((s,F,n)=>s-10*Math.log10((1-(f/F)**2)**2+(f/F/[6,9,10][n])**2),-6*Math.log2(Math.max(f,200)/200));});
+ const c=v.map(x=>Math.max(x,Math.max(...v)-50)),m=c.reduce((a,b)=>a+b,0)/24;DEF[d]=c.map(x=>x-m);
+}
 function drawFill(){
  document.querySelectorAll('#fSvg .fl').forEach(t=>t.textContent=fsd);
- $('fSnd').innerHTML=SND.map(d=>`<button class="chip" data-fs="${d}" aria-pressed="${d===fsd}">${d}${REF[d]?' ✓':''}</button>`).join('');
+ const chips=l=>l.map(d=>`<button class="chip" data-fs="${d}" aria-pressed="${d===fsd}">${d}${REF[d]?' ✓':''}</button>`).join('');
+ $('fSnd').innerHTML=`<b class="sgrp">Дауысты дыбыстар</b>${chips(VOW)}<b class="sgrp">Дауыссыз дыбыстар</b>${chips(SND.filter(d=>!VOW.includes(d)))}`;
  $('mTrW').style.visibility=fsd==='Р'?'visible':'hidden';
- if(!live)$('fMsg').textContent=(REF[fsd]||fsd==='Р')?'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.':'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Қазір жуық үлгі қолданылады; дәлірек болуы үшін логопед өз үлгісін жазсын.';
+ if(!VOW.includes(fsd))$('fMsg').textContent='«Бастау» батырмасын басып, дыбысты анық айтыңыз. Әр дұрыс айтқан сайын әріп толады — үш рет айтсаң, толық болады.';
+ else if(!live)$('fMsg').textContent=REF[fsd]?'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.':'«Бастау» батырмасын басып, дыбысты созып айтыңыз. Қазір жуық үлгі қолданылады; дәлірек болуы үшін логопед өз үлгісін жазсын.';
 }
 function setLevel(v){
  const y=192-v*165,c=v>.8?'#3BA675':v>.45?'#F6C453':'#9C8AE8';
@@ -643,6 +662,7 @@ function profile(an,buf,sr){
 }
 /* Дауыссыз дыбыстар: спектр белгілері бойынша 0..1 */
 const CONS='СШҺЛҢҒҚ';
+const VOW=['А','Ә','О','Ө','Ұ','Ү','Ы','І','Е'];
 function consScore(d,a,fb,tb,sr){
  a.getFloatFrequencyData(fb);a.getFloatTimeDomainData(tb);const bw=sr/a.fftSize;
  let all=0,hi=0,sh=0,a5=0,l6=0,l15=0,mid=0,br=0;
@@ -688,11 +708,20 @@ function startLive(){
   else{
    let target=0;
    if(loud){
-    const ref=REF[fsd],tpl=ref||(fsd!=='Р'&&DEF[fsd]);simV=(!ref&&CONS.includes(fsd))?consScore(fsd,a,fb,tb,sr):tpl?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),tpl)-(ref?.35:.25))/(ref?.55:.5))):0;
+    const ref=REF[fsd],tpl=ref||(fsd!=='Р'&&DEF[fsd]);simV=(!ref&&CONS.includes(fsd))?consScore(fsd,a,fb,tb,sr):tpl?Math.max(0,Math.min(1,(cosSim(profile(a,fb,sr),tpl)-(ref?.35:.2))/(ref?.55:.5))):0;
     if(fsd==='Р'&&frameN%3===0)trillV=trill(t,lb,sr);
-    target=fsd==='Р'?Math.min(1,(ref?.4*simV+.6*trillV:trillV)*1.5):Math.min(1,simV*1.15);
+    target=fsd==='Р'?Math.min(1,(ref?.4*simV+.6*trillV:trillV)*1.5):Math.min(1,simV*(VOW.includes(fsd)&&!ref?1.3:1.15));
    }else{simV*=.9;trillV*=.9;}
-   if(fsd==='Қ'&&!REF[fsd]){const n=performance.now(),db=rmsDb(a,tb);live.lo=Math.min(live.lo??db,db);if(db>-48&&db-live.lo>7&&n-(live.kt||0)>160){fLv=Math.min(1,fLv+.26);live.kt=n;live.lo=db;}else{fLv=Math.max(0,fLv-.0008);if(db>live.lo+7)live.lo=db-7;}}else fLv+=(target-fLv)*(target>fLv?.06:.03);
+   if(VOW.includes(fsd))fLv+=(target-fLv)*(target>fLv?.06:.03);
+   else{
+    /* дауыссыз дыбыс қысқа айтылады: әр айтылым әріптің үштен бірін толтырады, деңгей түспейді */
+    let ok=loud&&target>.55;
+    if(fsd==='Қ'&&!REF[fsd]){const db=rmsDb(a,tb);live.lo=Math.min(live.lo??db,db);ok=db>-48&&db-live.lo>7;if(ok)live.lo=db;else if(db>live.lo+7)live.lo=db-7;}
+    /* уақыт бойынша есептейміз: әлсіз телефонда кадр аз болса да дұрыс істейді; 230 мс үзіліс = жаңа айтылым */
+    if(ok){const n=performance.now();if(!live.last||n-live.last>230){live.from=n;live.done=false;}live.last=n;
+     if(!live.done&&(n-live.from>=40||fsd==='Қ')&&fLv<1){live.done=true;const n=Math.min(3,Math.floor(fLv*3+.01)+1);fLv=n/3;$('fMsg').textContent=n<3?`Жарайсың! ${n}/3 — тағы бір рет айт.`:'🌟 Керемет! Әріп толды.';}
+    }
+   }
    if(fLv>.8){holdT+=1;if(holdT===20)win();}else holdT=0;
   }
   setLevel(fLv);$('mSim').style.width=(simV*100)+'%';$('mTr').style.width=(trillV*100)+'%';
@@ -719,7 +748,7 @@ $('fRef').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)r
  catch(x){$('fMsg').textContent='Файлды ашу мүмкін болмады. mp3, wav немесе m4a жүктеңіз.';}};
 function drawHow(){const a=A[fsd],k=K.find(x=>x[0]===fsd),b=B[fsd]||{w:[]};
  $('fHow').innerHTML=`<div class="howart">${art(fsd)}</div><div><h3>«${esc(fsd)}» қалай айтылады</h3><ul>${(a&&a.ch?a.ch:[]).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${k?`<p><b>Жиі қате:</b> ${esc(k[2])}</p><p><b>Қалай қоямыз:</b> ${esc(k[3])}</p>`:''}<p class="small">Әріп толған соң мына сөздерді айтып көр:</p><div class="wchips">${b.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`;}
-$('fSnd').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fsd=b.dataset.fs;fLv=0;simV=trillV=0;drawFill();setLevel(0);drawHow();};
+$('fSnd').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fsd=b.dataset.fs;fLv=0;simV=trillV=0;if(live){live.last=0;live.done=false;}drawFill();setLevel(0);drawHow();};
 drawFill();setLevel(0);drawHow();
 /* Артикуляциялық ойындар: әр ойын бөлек */
 const GM=[
