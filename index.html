@@ -126,6 +126,7 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 .yay2{position:absolute;bottom:14px;background:var(--green);color:#fff;font:700 22px var(--fh);border-radius:999px;padding:8px 20px}
 .sgrp{flex:0 0 100%;font:800 14px var(--fb);color:var(--mute)}
 .agame{margin-top:20px}
+.jump{justify-content:center;margin:-6px 0 18px}
 .apiano{margin-top:20px}
 .pcv{display:block;width:100%;height:300px;border-radius:18px 18px 0 0;background:#15132e;touch-action:manipulation}
 .pkeys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:-12px}
@@ -303,6 +304,7 @@ body.present .gcv{height:min(46vh,420px)}
 
 <section id="v-see" hidden>
   <div class="apphead"><span class="kick">Қолданба</span><h2>Дыбысты көремін</h2><p>Дыбысты айт → суретін көр → әріпті толтыр.</p></div>
+  <div class="stage jump" id="jump"><button class="chip" data-jump="aPiano">🎹 Пианино</button><button class="chip" data-jump="aTank">🚜 Танк</button><button class="chip" data-jump="aGame">🐍 Артикуляциялық ойындар</button></div>
   <div class="fillbox">
     <div class="cardx fillL">
       <div class="ttl"><h2>Әріпті толтыр</h2><span class="pill">Жұлдыз: <b id="stars">0</b></span></div>
@@ -321,14 +323,6 @@ body.present .gcv{height:min(46vh,420px)}
     <div class="inst live"><h3><span class="tag">Тірі</span>Дыбыстың суреті</h3><div class="spec tall"><canvas id="spL"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div><p class="small">Сөйлеген кезде сурет оңнан солға жылжиды. Р дыбысында тік сызықтар — тілдің дірілі.</p></div>
   </div>
   <div class="cardx fhow" id="fHow"></div>
-  <div class="cardx agame" id="aGame">
-    <div class="ttl"><h2>Артикуляциялық ойындар</h2><span class="pill">Жұлдыз: <b id="gStars">0</b></span></div>
-    <div class="stage" id="gSel"></div>
-    <canvas id="gCv" class="gcv" aria-label="Ойын"></canvas>
-    <div class="meters" style="grid-template-columns:1fr"><div><span id="gLbl"></span><i><b id="gBar"></b></i></div></div>
-    <p class="small" id="gMsg"></p>
-    <div class="row"><button class="btn fill" id="gGo">Бастау</button></div>
-  </div>
   <div class="cardx apiano" id="aPiano">
     <div class="ttl"><h2>Пианино — саусақ моторикасы</h2><span class="pill">Жұлдыз: <b id="pStars">0</b></span></div>
     <div class="stage" id="pSongs"></div>
@@ -348,6 +342,14 @@ body.present .gcv{height:min(46vh,420px)}
     </div>
     <p class="small" id="tkMsg" aria-live="polite"></p>
     <div class="row"><button class="btn fill big" id="tkGo">Бастау</button></div>
+  </div>
+  <div class="cardx agame" id="aGame">
+    <div class="ttl"><h2>Артикуляциялық ойындар</h2><span class="pill">Жұлдыз: <b id="gStars">0</b></span></div>
+    <div class="stage" id="gSel"></div>
+    <canvas id="gCv" class="gcv" aria-label="Ойын"></canvas>
+    <div class="meters" style="grid-template-columns:1fr"><div><span id="gLbl"></span><i><b id="gBar"></b></i></div></div>
+    <p class="small" id="gMsg"></p>
+    <div class="row"><button class="btn fill" id="gGo">Бастау</button></div>
   </div>
   <details class="pro" id="proCmp"><summary>Логопедке: үлгі мен баланы салыстыру</summary>
   <h2 class="sh">Үлгі мен баланы салыстыру</h2>
@@ -1062,6 +1064,7 @@ addEventListener('keyup',e=>{if(e.code in TK_KEY)tkHold(TK_KEY[e.code],false);})
 addEventListener('blur',()=>{if(tkRun)tkRun.held=[];});
 addEventListener('resize',()=>{if(!tkRun)tkDraw();});
 tkChips();tkStop();
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>$(b.dataset.jump).scrollIntoView({behavior:calm?'auto':'smooth',block:'start'}));
 
 let io=null;
 if(!calm&&'IntersectionObserver' in window)io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}}),{threshold:.08});
