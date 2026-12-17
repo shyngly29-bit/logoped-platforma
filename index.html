@@ -119,7 +119,7 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 .how{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr))}
 .how>div{background:var(--white);border-radius:22px;padding:18px;box-shadow:var(--sh);border-top:5px solid var(--coral)}
 .how p{margin-top:6px}
-.fillbox{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-bottom:8px}
+.fillbox{margin-top:20px;display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);margin-bottom:8px}
 .letterwrap{position:relative;display:grid;place-items:center;background:linear-gradient(180deg,#fff,var(--cream));border-radius:24px;padding:8px}
 #fSvg{width:min(100%,300px);height:auto;display:block}
 #fSvg.done .fl[stroke]{stroke:var(--green);stroke-width:6}
@@ -304,25 +304,7 @@ body.present .gcv{height:min(46vh,420px)}
 
 <section id="v-see" hidden>
   <div class="apphead"><span class="kick">Қолданба</span><h2>Дыбысты көремін</h2><p>Дыбысты айт → суретін көр → әріпті толтыр.</p></div>
-  <div class="stage jump" id="jump"><button class="chip" data-jump="aPiano">🎹 Пианино</button><button class="chip" data-jump="aTank">🚜 Танк</button><button class="chip" data-jump="aGame">🐍 Артикуляциялық ойындар</button></div>
-  <div class="fillbox">
-    <div class="cardx fillL">
-      <div class="ttl"><h2>Әріпті толтыр</h2><span class="pill">Жұлдыз: <b id="stars">0</b></span></div>
-      <div class="stage" id="fSnd"></div>
-      <div class="letterwrap"><svg viewBox="0 0 200 220" id="fSvg" aria-label="Әріп толу деңгейі">
-        <defs><clipPath id="lc"><text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" class="fl"></text></clipPath></defs>
-        <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="#EAE6F7" class="fl"></text>
-        <g clip-path="url(#lc)"><g id="liq"><path id="wave" d="M-200 0 Q-175 -8 -150 0 T-100 0 T-50 0 T0 0 T50 0 T100 0 T150 0 T200 0 T250 0 T300 0 T350 0 T400 0 V260 H-200Z"/></g></g>
-        <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="none" stroke="#25234F" stroke-width="3" class="fl"></text>
-      </svg><div class="yay2" id="yay2" hidden>Жарайсың!</div></div>
-      <div class="meters"><div><span>Ұқсастық</span><i><b id="mSim"></b></i></div><div id="mTrW"><span>Діріл</span><i><b id="mTr"></b></i></div></div>
-      <p class="small" id="fMsg">«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.</p>
-      <div class="row"><button class="btn fill big" id="bLive">Бастау</button></div>
-      <details class="pro"><summary>Логопедке: үлгі жазу</summary><div class="row"><button class="btn" id="bRef">Үлгіні жазу (логопед, 2 сек)</button><label class="btn">Үлгі файлы<input type="file" accept="audio/*" id="fRef" hidden></label></div></details>
-    </div>
-    <div class="inst live"><h3><span class="tag">Тірі</span>Дыбыстың суреті</h3><div class="spec tall"><canvas id="spL"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div><p class="small">Сөйлеген кезде сурет оңнан солға жылжиды. Р дыбысында тік сызықтар — тілдің дірілі.</p></div>
-  </div>
-  <div class="cardx fhow" id="fHow"></div>
+  <div class="stage jump" id="jump"><button class="chip" data-jump="aPiano">🎹 Пианино</button><button class="chip" data-jump="aTank">🚜 Танк</button><button class="chip" data-jump="aFill">🔤 Әріпті толтыр</button><button class="chip" data-jump="aGame">🐍 Артикуляциялық ойындар</button></div>
   <div class="cardx apiano" id="aPiano">
     <div class="ttl"><h2>Пианино — саусақ моторикасы</h2><span class="pill">Жұлдыз: <b id="pStars">0</b></span></div>
     <div class="stage" id="pSongs"></div>
@@ -343,6 +325,24 @@ body.present .gcv{height:min(46vh,420px)}
     <p class="small" id="tkMsg" aria-live="polite"></p>
     <div class="row"><button class="btn fill big" id="tkGo">Бастау</button></div>
   </div>
+  <div class="fillbox" id="aFill">
+    <div class="cardx fillL">
+      <div class="ttl"><h2>Әріпті толтыр</h2><span class="pill">Жұлдыз: <b id="stars">0</b></span></div>
+      <div class="stage" id="fSnd"></div>
+      <div class="letterwrap"><svg viewBox="0 0 200 220" id="fSvg" aria-label="Әріп толу деңгейі">
+        <defs><clipPath id="lc"><text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" class="fl"></text></clipPath></defs>
+        <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="#EAE6F7" class="fl"></text>
+        <g clip-path="url(#lc)"><g id="liq"><path id="wave" d="M-200 0 Q-175 -8 -150 0 T-100 0 T-50 0 T0 0 T50 0 T100 0 T150 0 T200 0 T250 0 T300 0 T350 0 T400 0 V260 H-200Z"/></g></g>
+        <text x="100" y="190" text-anchor="middle" font-size="215" font-weight="700" font-family="Rubik,Noto Sans,sans-serif" fill="none" stroke="#25234F" stroke-width="3" class="fl"></text>
+      </svg><div class="yay2" id="yay2" hidden>Жарайсың!</div></div>
+      <div class="meters"><div><span>Ұқсастық</span><i><b id="mSim"></b></i></div><div id="mTrW"><span>Діріл</span><i><b id="mTr"></b></i></div></div>
+      <p class="small" id="fMsg">«Бастау» батырмасын басып, дыбысты созып айтыңыз. Дыбыс үлгіге жақындаған сайын әріп толады.</p>
+      <div class="row"><button class="btn fill big" id="bLive">Бастау</button></div>
+      <details class="pro"><summary>Логопедке: үлгі жазу</summary><div class="row"><button class="btn" id="bRef">Үлгіні жазу (логопед, 2 сек)</button><label class="btn">Үлгі файлы<input type="file" accept="audio/*" id="fRef" hidden></label></div></details>
+    </div>
+    <div class="inst live"><h3><span class="tag">Тірі</span>Дыбыстың суреті</h3><div class="spec tall"><canvas id="spL"></canvas><div class="axis"><span>8 кГц</span><span>4</span><span>0</span></div></div><p class="small">Сөйлеген кезде сурет оңнан солға жылжиды. Р дыбысында тік сызықтар — тілдің дірілі.</p></div>
+  </div>
+  <div class="cardx fhow" id="fHow"></div>
   <div class="cardx agame" id="aGame">
     <div class="ttl"><h2>Артикуляциялық ойындар</h2><span class="pill">Жұлдыз: <b id="gStars">0</b></span></div>
     <div class="stage" id="gSel"></div>
