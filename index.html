@@ -128,7 +128,7 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 .agame{margin-top:20px}
 .jump{justify-content:center;margin:-6px 0 18px}
 .apiano{margin-top:20px}
-.pcv{display:block;width:100%;height:300px;border-radius:18px 18px 0 0;background:#15132e;touch-action:manipulation}
+.pcv{display:block;width:100%;height:clamp(340px,58vh,480px);border-radius:18px 18px 0 0;background:#15132e;touch-action:manipulation}
 .pkeys{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:-12px}
 .pkeys button{border:0;border-bottom:7px solid var(--c);border-radius:0 0 14px 14px;background:#fff;color:var(--ink);height:110px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:0 0 8px;box-shadow:var(--sh);touch-action:none;user-select:none;-webkit-user-select:none}
 .pkeys b{font:700 clamp(20px,3.4vw,30px) var(--fh)}.pkeys span{font:800 clamp(11px,1.8vw,15px) var(--fb);color:var(--mute)}
@@ -136,7 +136,7 @@ select,input{font:17px var(--fb);width:100%;padding:10px 14px;border:2px solid v
 .pkeys button.next{box-shadow:0 0 0 4px var(--c),var(--sh)}
 body.present .pcv{height:min(46vh,420px)}
 .atank{margin-top:20px}
-.tcv{display:block;width:100%;height:360px;border-radius:18px;background:#cfe8b4;touch-action:manipulation}
+.tcv{display:block;width:100%;height:clamp(380px,64vh,560px);border-radius:18px;background:#cfe8b4;touch-action:manipulation}
 .tpad{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .tpad button{border:0;border-radius:18px;background:var(--white);color:var(--ink);box-shadow:var(--sh);font:800 26px var(--fb);cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .tpad button.down{background:var(--lav);transform:scale(.94)}
